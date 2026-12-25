@@ -1,0 +1,23 @@
+{
+  "name": "kiot-proxy",
+  "version": "1.0.0",
+  "description": "Kiot Proxy — Web mua và quản lý Proxy tích hợp HomeProxy API",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js",
+    "start:py": "python3 server.py"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "keywords": [
+    "proxy",
+    "homeproxy",
+    "storefront",
+    "vietnam-proxy",
+    "rotating-proxy",
+    "static-proxy"
+  ],
+  "license": "MIT"
+}

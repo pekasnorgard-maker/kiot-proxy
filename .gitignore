@@ -1,0 +1,18 @@
+# Environment & secrets (NEVER commit real tokens)
+.env
+.env.local
+.env.*.local
+
+# OS & Editor
+.DS_Store
+Thumbs.db
+*.swp
+.vscode/
+.idea/
+
+# Logs & caches
+*.log
+__pycache__/
+*.pyc
+node_modules/
+.vercel/
