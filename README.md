@@ -1,90 +1,86 @@
-# N/A proxy — Web Mua & Quản Lý Proxy (HomeProxy API)
+# N/A proxy — Nền Tảng Thương Mại Mua Bán Proxy (Mô Hình MVC)
 
-Website mua bán và quản lý Proxy **N/A proxy** tích hợp trực tiếp **HomeProxy API** (`https://api.homeproxy.vn/api/v1` & `https://api-proxy.homeproxy.vn/v3`), không cần cài đặt thêm thư viện ngoài (zero-dependency), chạy được ngay bằng **Node.js**, **Python 3**, **Docker** hoặc deploy 1-click lên **Vercel**.
+Website thương mại mua bán & quản lý Proxy (**N/A proxy**) thiết kế theo kiến trúc **MVC (Model – View – Controller)** chuẩn, giao diện **Liquid Glass** (Sáng / Tối), tích hợp đăng nhập/đăng ký khách hàng, ví tiền riêng, bảng quản trị Admin và ẩn hoàn toàn API nhà cung cấp ở phía server.
 
-## Tính năng chính
+## Tính năng phiên bản thương mại
 
+- **Hệ thống Tài khoản & Phân quyền (Auth):**
+  - Đăng ký, đăng nhập, đăng xuất bằng Cookie phiên ký HMAC-SHA256 (`HttpOnly`, `SameSite=Lax`) và mật khẩu băm PBKDF2-SHA256.
+  - Quản lý hồ sơ cá nhân, đổi mật khẩu, xem lịch sử đơn hàng & lịch sử nạp tiền.
+  - **Không còn giao diện Cài đặt API** — toàn bộ thông tin kết nối nhà cung cấp nằm hoàn toàn trong `.env` trên server.
 - **Cửa hàng Proxy trực tiếp (Storefront):**
-  - Đồng bộ trực tiếp danh sách sản phẩm & giá theo thời gian thực từ `GET /api/v1/products`.
-  - Phân loại thông minh: **Proxy Tĩnh Dân Cư** (Viettel, FPT, VNPT, Mobifone), **Proxy Xoay** (Ngày / Tuần / Tháng), **Datacenter VN/US** (CMC, US), **Combo Tiết Kiệm**.
-  - Tìm kiếm, lọc theo danh mục, sắp xếp theo giá / ưu đãi, chế độ Sáng & Tối (Light / Dark).
-- **Đặt mua Proxy (`POST /api/v1/orders`):**
-  - Tùy chỉnh số lượng, số ngày sử dụng, giao thức (`HTTP` / `SOCKS`), vị trí (`RANDOM` / `HCM` / `HNI` / `BDG`), chu kỳ xoay IP (`rotateInterval`), tự động tạo Username/Password ngẫu nhiên.
-  - Tính tổng tiền & kiểm tra số dư ví theo thời gian thực.
-- **Quản lý Proxy đã mua (`GET /api/v1/users/proxies`):**
-  - Lọc theo loại Proxy Tĩnh / Proxy Xoay hoặc theo `Order ID`.
-  - Sao chép hàng loạt theo nhiều định dạng (`ip:port:user:pass`, `http://...`, `socks5://...`) & xuất file `.txt`.
-  - Xoay IP tức thì (`GET /api/v1/proxies/{id}/rotate`).
-  - Đổi Username / Password / Giao thức / Chu kỳ xoay (`POST /api/v1/orders/change-info-proxies`).
-  - Gia hạn đơn lẻ hoặc hàng loạt (`POST /api/v1/orders/renewal-proxies`).
-- **Công cụ Key Xoay (`GET /v3/users/rotatev2`):**
-  - Kiểm tra IP không xoay (`checkOnly=true`) hoặc xoay IP ngay lập tức kèm bộ đếm ngược `timeRemaining` và đoạn mã cURL / Python dựng sẵn.
-- **Nạp tiền tự động QR Banking (`POST /api/v1/transactions`):**
-  - Tạo giao dịch nạp tiền, hiển thị mã QR chuyển khoản, thông tin ngân hàng & nút copy 1 chạm.
-- **Bảo mật API Token:**
-  - Backend proxy ẩn Bearer Token & `x-merchant-id` trong file `.env` (không bao giờ commit lên Git).
+  - Tự động đồng bộ bảng giá thật từ HomeProxy API, ưu tiên hiển thị & làm nổi bật nhóm **Proxy Xoay** lên đầu trang.
+  - Hỗ trợ biên lợi nhuận bán lẻ (`MARKUP_PERCENT`) cộng tự động vào giá bán.
+  - Thanh toán trừ ví khách hàng, tự động cấp proxy và gắn quyền sở hữu riêng theo từng tài khoản.
+- **Quản lý Proxy & Công cụ Key Xoay:**
+  - Mỗi khách hàng chỉ thấy và thao tác trên proxy của chính mình: sao chép đa định dạng, xuất `.txt`, xoay IP tức thì, đổi tài khoản/giao thức và gia hạn.
+  - Công cụ kiểm tra & xoay IP bằng Key Xoay kèm snippet cURL / Python.
+- **Nạp tiền QR & Bảng điều khiển Admin:**
+  - Khách tạo lệnh nạp kèm mã VietQR (hỗ trợ cấu hình tài khoản ngân hàng riêng qua `.env`).
+  - Admin theo dõi tổng doanh thu, số dư ví gốc nhà cung cấp, duyệt/từ chối lệnh nạp tiền, cộng/trừ ví khách hàng và điều chỉnh `%` lợi nhuận bán lẻ ngay trên web.
 
-## Cấu trúc dự án
+## Kiến trúc thư mục MVC
 
 ```text
 kiot-proxy/
-├── api/index.js        # Serverless API router cho Vercel
-├── lib/homeproxy.js    # Module kết nối HomeProxy API (Node.js)
-├── public/
-│   ├── index.html      # Giao diện SPA N/A proxy
-│   ├── styles.css      # Giao diện Light/Dark Responsive
-│   ├── app.js          # Logic cửa hàng, quản lý proxy, xoay IP, nạp tiền
-│   └── favicon.svg
-├── server.js           # Server Node.js (zero-dependency, Node >= 18)
-├── server.py           # Server Python 3 (zero-dependency, stdlib)
-├── vercel.json         # Cấu hình deploy Vercel
-├── Dockerfile          # Chạy bằng Docker
-├── .env.example        # Mẫu biến môi trường
-└── package.json
+├── config/
+│   ├── env.py / env.js               # Nạp cấu hình .env & thông số hệ thống
+├── models/
+│   ├── database.py / database.js     # Tầng lưu trữ SQLite (Python) / JSON (Node)
+│   ├── user_model.py / userModel.js  # Model tài khoản, PBKDF2 hash & session token
+│   ├── order_model.py / orderModel.js# Model đơn hàng, sở hữu proxy & lệnh nạp
+│   └── homeproxy_model.py / .js      # Model giao tiếp HomeProxy API v1/v3
+├── controllers/
+│   ├── auth_controller.py / .js      # Đăng nhập, đăng ký, hồ sơ, đổi mật khẩu
+│   ├── store_controller.py / .js     # Bảng giá bán lẻ (+markup) & xử lý mua hàng
+│   ├── proxy_controller.py / .js     # Quản lý proxy theo quyền sở hữu & xoay IP
+│   ├── wallet_controller.py / .js    # Tạo mã QR nạp tiền & lịch sử nạp
+│   └── admin_controller.py / .js     # Quản trị duyệt nạp, số dư, doanh thu, markup
+├── routes/
+│   ├── api_router.py / apiRouter.js  # Định tuyến REST API -> Controllers
+├── views/                            # Tầng View + Frontend MVC (ES Modules)
+│   ├── index.html
+│   ├── styles.css                    # Liquid Glass Design System
+│   ├── favicon.svg
+│   └── js/
+│       ├── models/storeModel.js
+│       ├── views/{helpers,storeView,proxyView,accountView,adminView}.js
+│       └── controllers/appController.js
+├── api/index.js                      # Entry serverless cho Vercel
+├── server.py                         # Entry server Python 3 (zero-dependency)
+├── server.js                         # Entry server Node.js >= 18 (zero-dependency)
+└── Dockerfile
 ```
 
-## Hướng dẫn chạy nhanh
+## Hướng dẫn chạy & Deploy
 
-### 1. Cấu hình biến môi trường
-
-Tạo file `.env` từ file mẫu:
+### 1. Cấu hình `.env`
 
 ```bash
 cp .env.example .env
 ```
 
-Điền thông tin từ trang `https://app.homeproxy.vn/tai-lieu-api`:
+Điền `HOMEPROXY_API_TOKEN`, `HOMEPROXY_MERCHANT_ID`, `SESSION_SECRET`, tài khoản Admin (`ADMIN_EMAIL`, `ADMIN_PASSWORD`) và tùy chọn tài khoản ngân hàng nhận tiền (`BANK_CODE`, `BANK_ACCOUNT`, `BANK_OWNER`).
 
-```env
-HOMEPROXY_API_TOKEN=your_homeproxy_bearer_token
-HOMEPROXY_MERCHANT_ID=56cf5b7e-37ec-4589-8f5b-51ff94694126
-PORT=3000
-```
+### 2. Chạy cục bộ
 
-### 2. Chạy cục bộ (Local)
-
-**Bằng Node.js (>= 18):**
-```bash
-npm start
-```
-
-**Hoặc bằng Python 3 (không cần cài Node/pip):**
+**Python 3 (SQLite tích hợp sẵn, không cần cài thư viện):**
 ```bash
 python3 server.py
 ```
 
-Mở trình duyệt tại: `http://localhost:3000`
+**Hoặc Node.js (>= 18):**
+```bash
+npm start
+```
 
-### 3. Deploy lên Vercel
+Truy cập: `http://localhost:3000`
 
-1. Import repository này vào [Vercel](https://vercel.com/new).
-2. Vào **Settings → Environment Variables** và thêm:
-   - `HOMEPROXY_API_TOKEN`: API Bearer Token của bạn
-   - `HOMEPROXY_MERCHANT_ID`: Merchant ID của bạn
-   - `ALLOW_CLIENT_CREDENTIALS`: `false` (khuyên dùng trên production để khóa token phía server)
-3. Nhấn **Deploy**.
+### 3. Tài khoản Admin mặc định
 
-## Lưu ý bảo mật
+- **Email / Username:** `admin@naproxy.vn` hoặc `admin`
+- **Mật khẩu mặc định:** `Admin@123456` *(hãy đổi ngay sau khi đăng nhập hoặc thiết lập trong `.env`)*
 
-- File `.env` đã được đưa vào `.gitignore` — **tuyệt đối không commit API Token lên GitHub**.
-- Nếu lộ API Token, hãy truy cập `https://app.homeproxy.vn/tai-lieu-api` để vô hiệu hóa (`Disable API`) và tạo token mới ngay.
+### 4. Deploy lên Vercel
+
+Import repo vào Vercel và khai báo các biến môi trường trong `.env.example` (lưu ý: môi trường serverless Vercel có ổ đĩa tạm `/tmp`, với bản thương mại dài hạn nên chạy trên VPS / Docker / Railway với volume gắn vào thư mục `data/`).

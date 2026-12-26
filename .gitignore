@@ -3,6 +3,9 @@
 .env.local
 .env.*.local
 
+# Runtime SQLite / JSON commercial database
+data/
+
 # OS & Editor
 .DS_Store
 Thumbs.db

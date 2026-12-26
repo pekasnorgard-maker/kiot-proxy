@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>N/A proxy — Hệ thống Mua &amp; Quản lý Proxy Việt Nam &amp; Quốc Tế</title>
-  <meta name="description" content="N/A proxy — Nền tảng mua bán và quản lý Proxy Dân cư Tĩnh, Proxy Xoay, Proxy Datacenter VN/US và Key Xoay tự động kết nối HomeProxy API." />
+  <meta name="description" content="N/A proxy — Nền tảng thương mại mua bán và quản lý Proxy Xoay, Proxy Dân cư Tĩnh, Proxy Datacenter VN/US kích hoạt tự động 24/7." />
   <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -12,17 +12,6 @@
   <link rel="stylesheet" href="/styles.css" />
 </head>
 <body>
-  <!-- Hidden SVG Filter for Subtle Liquid Optical Refraction -->
-  <svg width="0" height="0" style="position:absolute;pointer-events:none" aria-hidden="true">
-    <defs>
-      <filter id="liquid-refract" x="-10%" y="-10%" width="120%" height="120%">
-        <feTurbulence type="fractalNoise" baseFrequency="0.014 0.018" numOctaves="2" seed="7" result="noise" />
-        <feGaussianBlur in="noise" stdDeviation="2" result="softNoise" />
-        <feDisplacementMap in="SourceGraphic" in2="softNoise" scale="6" xChannelSelector="R" yChannelSelector="G" />
-      </filter>
-    </defs>
-  </svg>
-
   <!-- Vivid Animated Fluid Aurora Canvas -->
   <div class="fluid-bg" aria-hidden="true">
     <div class="fluid-grid"></div>
@@ -57,7 +46,7 @@
           </div>
           <div>
             <div class="brand-name">N/A proxy</div>
-            <div class="brand-sub">Liquid Glass Store &amp; API</div>
+            <div class="brand-sub">Proxy Commercial Store</div>
           </div>
         </a>
         <button id="closeSidebarBtn" class="icon-btn mobile-only" aria-label="Đóng menu">
@@ -65,13 +54,23 @@
         </button>
       </div>
 
-      <div class="sidebar-wallet">
+      <!-- Guest Pod -->
+      <div id="sidebarGuestPod" class="sidebar-wallet">
+        <div class="guest-wallet-title">Chào mừng tới N/A proxy</div>
+        <p class="guest-wallet-desc">Đăng nhập hoặc tạo tài khoản để nạp ví, mua proxy và quản lý đơn hàng tự động.</p>
+        <div class="btn-row">
+          <button id="sidebarLoginBtn" class="btn btn-primary btn-sm btn-block">Đăng nhập / Đăng ký</button>
+        </div>
+      </div>
+
+      <!-- Authenticated Wallet Pod -->
+      <div id="sidebarAuthPod" class="sidebar-wallet hidden">
         <div class="wallet-label">
           <span>Số dư ví</span>
-          <span id="sidebarStatusDot" class="status-dot" title="Trạng thái kết nối API"></span>
+          <span id="sidebarRoleBadge" class="badge badge-success">MEMBER</span>
         </div>
         <div id="sidebarBalance" class="wallet-amount">0đ</div>
-        <div id="sidebarUser" class="wallet-user">Đang tải tài khoản...</div>
+        <div id="sidebarUser" class="wallet-user">—</div>
         <button class="btn btn-primary btn-sm btn-block" data-nav="deposit">
           <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 5v14M5 12h14"/></svg>
           Nạp tiền vào ví
@@ -100,16 +99,26 @@
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/></svg>
           <span>Nạp tiền QR</span>
         </button>
-        <button class="nav-item" data-nav="settings">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.604.852.997 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1Z"/></svg>
-          <span>Cài đặt API</span>
+        <button class="nav-item" data-nav="account">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+          <span>Tài khoản của tôi</span>
         </button>
+
+        <div id="adminNavSection" class="hidden">
+          <div class="nav-group-label">QUẢN TRỊ HỆ THỐNG</div>
+          <button class="nav-item" data-nav="admin">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+            <span>Bảng điều khiển Admin</span>
+            <span id="navPendingDepCount" class="nav-badge muted">0</span>
+          </button>
+        </div>
       </nav>
 
       <div class="sidebar-footer">
+        <button id="sidebarLogoutBtn" class="btn btn-ghost btn-sm btn-block hidden">Đăng xuất</button>
         <div class="api-pill">
           <span class="pulse-dot"></span>
-          <span>HomeProxy API v1/v3</span>
+          <span>Hệ thống tự động 24/7</span>
         </div>
       </div>
     </aside>
@@ -123,7 +132,7 @@
           </button>
           <div>
             <h1 id="pageTitle" class="page-title">Mua Proxy</h1>
-            <p id="pageSubtitle" class="page-subtitle">IP sạch dân cư &amp; datacenter kích hoạt tức thì qua HomeProxy API</p>
+            <p id="pageSubtitle" class="page-subtitle">IP sạch dân cư &amp; datacenter kích hoạt tức thì 24/7</p>
           </div>
         </div>
         <div class="topbar-actions">
@@ -135,7 +144,8 @@
             <svg id="themeIconSun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
             <svg id="themeIconMoon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="hidden"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
           </button>
-          <button class="wallet-chip" data-nav="deposit" title="Nạp tiền vào ví">
+          <button id="topbarAuthBtn" class="btn btn-primary btn-sm">Đăng nhập</button>
+          <button id="topbarWalletChip" class="wallet-chip hidden" data-nav="deposit" title="Nạp tiền vào ví">
             <span class="wallet-chip-label">Ví:</span>
             <strong id="topbarBalance">0đ</strong>
           </button>
@@ -143,15 +153,6 @@
       </header>
 
       <main class="content">
-        <!-- Connection warning banner -->
-        <div id="connectionBanner" class="alert-banner hidden">
-          <div class="alert-content">
-            <strong>Chưa kết nối HomeProxy API.</strong>
-            <span id="connectionBannerMsg">Vui lòng kiểm tra file .env hoặc nhập Bearer Token tại mục Cài đặt API.</span>
-          </div>
-          <button class="btn btn-sm btn-primary" data-nav="settings">Cấu hình ngay</button>
-        </div>
-
         <!-- VIEW 1: STOREFRONT -->
         <section id="view-store" class="view active">
           <div class="stats-grid">
@@ -187,8 +188,8 @@
                 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z"/></svg>
               </div>
               <div>
-                <div class="stat-label">Trạng thái kết nối</div>
-                <div id="statApiStatus" class="stat-value text-sm">Đang kiểm tra...</div>
+                <div class="stat-label">Trạng thái hệ thống</div>
+                <div id="statSystemStatus" class="stat-value text-sm text-emerald">Hoạt động 24/7</div>
               </div>
             </div>
           </div>
@@ -289,7 +290,7 @@
               <div class="panel-header">
                 <div>
                   <h2 class="panel-title">Công cụ Xoay IP bằng Key Xoay</h2>
-                  <p class="panel-desc">Kết nối trực tiếp endpoint <code class="mono">/v3/users/rotatev2</code> để xem IP hiện tại hoặc xoay IP mới.</p>
+                  <p class="panel-desc">Kiểm tra IP hiện tại hoặc đổi địa chỉ IP mới bằng Key Xoay của bạn.</p>
                 </div>
               </div>
               <div class="panel-body">
@@ -367,8 +368,8 @@
             <div class="panel glass-surface glass-glare">
               <div class="panel-header">
                 <div>
-                  <h2 class="panel-title">Nạp tiền vào ví HomeProxy</h2>
-                  <p class="panel-desc">Tạo giao dịch chuyển khoản tự động kèm mã QR ngân hàng (tối thiểu 10,000đ).</p>
+                  <h2 class="panel-title">Nạp tiền vào ví N/A proxy</h2>
+                  <p class="panel-desc">Tạo giao dịch chuyển khoản kèm mã QR ngân hàng (tối thiểu 10,000đ).</p>
                 </div>
               </div>
               <div class="panel-body">
@@ -390,7 +391,7 @@
                 <div class="form-group">
                   <label for="depositAmountInput">Số tiền muốn nạp (VNĐ)</label>
                   <input id="depositAmountInput" type="number" class="input mono" min="10000" step="10000" value="100000" />
-                  <small class="help-text">Số tiền nạp tối thiểu: 10.000đ. Hệ thống cộng tiền tự động sau khi chuyển khoản đúng nội dung.</small>
+                  <small class="help-text">Vui lòng chuyển khoản đúng số tiền &amp; nội dung để được cộng tiền nhanh nhất.</small>
                 </div>
                 <button id="createDepositBtn" class="btn btn-primary btn-block">Tạo mã QR chuyển khoản</button>
               </div>
@@ -400,7 +401,7 @@
               <div class="panel-header">
                 <div>
                   <h2 class="panel-title">Thông tin chuyển khoản &amp; QR</h2>
-                  <p class="panel-desc">Quét mã bằng ứng dụng ngân hàng để nạp tiền tự động.</p>
+                  <p class="panel-desc">Quét mã bằng ứng dụng ngân hàng để nạp tiền vào ví.</p>
                 </div>
               </div>
               <div class="panel-body">
@@ -430,39 +431,60 @@
               </div>
             </div>
           </div>
+
+          <!-- Deposit History Table -->
+          <div class="panel glass-surface glass-glare">
+            <div class="panel-header">
+              <div>
+                <h2 class="panel-title">Lịch sử nạp tiền gần đây</h2>
+                <p class="panel-desc">Theo dõi trạng thái các giao dịch nạp ví của bạn.</p>
+              </div>
+            </div>
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Mã GD</th>
+                    <th>Số tiền</th>
+                    <th>Ngân hàng</th>
+                    <th>Nội dung</th>
+                    <th>Trạng thái</th>
+                    <th class="text-right">Thời gian</th>
+                  </tr>
+                </thead>
+                <tbody id="depositHistoryBody"></tbody>
+              </table>
+            </div>
+          </div>
         </section>
 
-        <!-- VIEW 5: API SETTINGS -->
-        <section id="view-settings" class="view">
+        <!-- VIEW 5: ACCOUNT & ORDER HISTORY (Replaces API Settings) -->
+        <section id="view-account" class="view">
           <div class="split-grid">
             <div class="panel glass-surface glass-glare">
               <div class="panel-header">
                 <div>
-                  <h2 class="panel-title">Cấu hình kết nối HomeProxy API</h2>
-                  <p class="panel-desc">Ưu tiên cấu hình qua biến môi trường <code>.env</code> trên server để bảo mật tuyệt đối.</p>
+                  <h2 class="panel-title">Thông tin cá nhân</h2>
+                  <p class="panel-desc">Cập nhật thông tin tài khoản N/A proxy của bạn.</p>
                 </div>
               </div>
               <div class="panel-body">
-                <div class="status-box" id="apiHealthBox">
-                  <div class="kv-row"><span>Trạng thái</span><strong id="cfgStatus">Đang kiểm tra...</strong></div>
-                  <div class="kv-row"><span>Nguồn xác thực</span><code id="cfgSource" class="mono">—</code></div>
-                  <div class="kv-row"><span>Token đang dùng</span><code id="cfgMaskedToken" class="mono">—</code></div>
-                  <div class="kv-row"><span>Merchant ID</span><code id="cfgMerchantDisplay" class="mono">—</code></div>
-                  <div class="kv-row"><span>API Endpoint</span><code id="cfgApiBase" class="mono">—</code></div>
+                <div class="status-box">
+                  <div class="kv-row"><span>Tên đăng nhập</span><code id="profUsername" class="mono">—</code></div>
+                  <div class="kv-row"><span>Email</span><span id="profEmail">—</span></div>
+                  <div class="kv-row"><span>Vai trò</span><span id="profRole" class="badge badge-sky">USER</span></div>
+                  <div class="kv-row"><span>Số dư hiện tại</span><strong id="profBalance" class="text-emerald">0đ</strong></div>
                 </div>
-                <form id="settingsForm" class="stack-form">
+                <form id="profileForm" class="stack-form">
                   <div class="form-group">
-                    <label for="inputApiToken">Ghi đè API Bearer Token (lưu cục bộ trên trình duyệt)</label>
-                    <input id="inputApiToken" type="password" class="input mono" placeholder="Để trống để dùng token mặc định từ .env server" autocomplete="off" />
+                    <label for="profFullNameInput">Họ và tên</label>
+                    <input id="profFullNameInput" type="text" class="input" required />
                   </div>
                   <div class="form-group">
-                    <label for="inputMerchantId">x-merchant-id</label>
-                    <input id="inputMerchantId" type="text" class="input mono" placeholder="56cf5b7e-37ec-4589-8f5b-51ff94694126" autocomplete="off" />
+                    <label for="profPhoneInput">Số điện thoại</label>
+                    <input id="profPhoneInput" type="text" class="input" placeholder="09xx xxx xxx" />
                   </div>
-                  <div class="btn-row">
-                    <button type="submit" class="btn btn-primary">Lưu &amp; Kiểm tra kết nối</button>
-                    <button type="button" id="clearLocalCredsBtn" class="btn btn-ghost">Dùng lại cấu hình Server (.env)</button>
-                  </div>
+                  <button type="submit" class="btn btn-primary">Lưu thông tin</button>
                 </form>
               </div>
             </div>
@@ -470,25 +492,223 @@
             <div class="panel glass-surface glass-glare">
               <div class="panel-header">
                 <div>
-                  <h2 class="panel-title">Thông tin tài khoản HomeProxy</h2>
-                  <p class="panel-desc">Dữ liệu trực tiếp từ <code>GET /api/v1/auth/me</code>.</p>
+                  <h2 class="panel-title">Đổi mật khẩu</h2>
+                  <p class="panel-desc">Bảo vệ tài khoản bằng mật khẩu mạnh tối thiểu 6 ký tự.</p>
                 </div>
               </div>
               <div class="panel-body">
-                <div id="accountDetails" class="bank-details">
-                  <div class="kv-row"><span>Họ tên</span><strong id="accFullName">—</strong></div>
-                  <div class="kv-row"><span>Username</span><code id="accUserName" class="mono">—</code></div>
-                  <div class="kv-row"><span>Email</span><span id="accEmail">—</span></div>
-                  <div class="kv-row"><span>Số điện thoại</span><span id="accPhone">—</span></div>
-                  <div class="kv-row"><span>Merchant Code</span><code id="accMerchantCode" class="mono">—</code></div>
-                  <div class="kv-row"><span>Trạng thái</span><span id="accStatus" class="badge badge-success">—</span></div>
-                  <div class="kv-row"><span>Số dư hiện tại</span><strong id="accCoin" class="text-emerald">0đ</strong></div>
-                </div>
+                <form id="passwordForm" class="stack-form">
+                  <div class="form-group">
+                    <label for="pwCurrent">Mật khẩu hiện tại</label>
+                    <input id="pwCurrent" type="password" class="input" required autocomplete="current-password" />
+                  </div>
+                  <div class="form-group">
+                    <label for="pwNew">Mật khẩu mới</label>
+                    <input id="pwNew" type="password" class="input" minlength="6" required autocomplete="new-password" />
+                  </div>
+                  <div class="form-group">
+                    <label for="pwConfirm">Xác nhận mật khẩu mới</label>
+                    <input id="pwConfirm" type="password" class="input" minlength="6" required autocomplete="new-password" />
+                  </div>
+                  <button type="submit" class="btn btn-primary">Cập nhật mật khẩu</button>
+                </form>
               </div>
+            </div>
+          </div>
+
+          <div class="panel glass-surface glass-glare">
+            <div class="panel-header">
+              <div>
+                <h2 class="panel-title">Lịch sử đơn hàng mua Proxy</h2>
+                <p class="panel-desc">Danh sách các đơn hàng đã thanh toán trên hệ thống N/A proxy.</p>
+              </div>
+            </div>
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Mã đơn</th>
+                    <th>Sản phẩm</th>
+                    <th>Số lượng / Thời hạn</th>
+                    <th>Tổng tiền</th>
+                    <th>Trạng thái</th>
+                    <th class="text-right">Thời gian</th>
+                  </tr>
+                </thead>
+                <tbody id="orderHistoryBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- VIEW 6: ADMIN PANEL (Only visible to admin role) -->
+        <section id="view-admin" class="view">
+          <div class="stats-grid">
+            <div class="stat-card glass-surface glass-glare">
+              <div class="stat-icon emerald">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+              </div>
+              <div>
+                <div class="stat-label">Tổng doanh thu</div>
+                <div id="admRevenue" class="stat-value">0đ</div>
+              </div>
+            </div>
+            <div class="stat-card glass-surface glass-glare">
+              <div class="stat-icon sky">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg>
+              </div>
+              <div>
+                <div class="stat-label">Khách hàng</div>
+                <div id="admUsersCount" class="stat-value">0</div>
+              </div>
+            </div>
+            <div class="stat-card glass-surface glass-glare">
+              <div class="stat-icon violet">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><path d="M3 6h18"/></svg>
+              </div>
+              <div>
+                <div class="stat-label">Đơn hàng / Chờ duyệt nạp</div>
+                <div id="admOrdersPending" class="stat-value">0 / 0</div>
+              </div>
+            </div>
+            <div class="stat-card glass-surface glass-glare">
+              <div class="stat-icon amber">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12V7H5a2 2 0 0 1 0-4h14v4"/><path d="M3 5v14a2 2 0 0 0 2 2h16v-5"/></svg>
+              </div>
+              <div>
+                <div class="stat-label">Ví gốc nhà cung cấp</div>
+                <div id="admSupplierBalance" class="stat-value text-sm">—</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Pricing Markup Control -->
+          <div class="panel glass-surface glass-glare">
+            <div class="panel-header wrap">
+              <div>
+                <h2 class="panel-title">Cấu hình biên lợi nhuận bán lẻ (%)</h2>
+                <p class="panel-desc">Tự động cộng thêm % vào giá gốc nhà cung cấp cho toàn bộ cửa hàng.</p>
+              </div>
+              <form id="markupForm" class="toolbar-right">
+                <input id="markupPercentInput" type="number" min="0" max="500" step="1" class="input mono" style="width:120px" value="0" />
+                <button type="submit" class="btn btn-primary btn-sm">Áp dụng %</button>
+              </form>
+            </div>
+          </div>
+
+          <!-- Pending & Recent Deposits -->
+          <div class="panel glass-surface glass-glare">
+            <div class="panel-header">
+              <div>
+                <h2 class="panel-title">Quản lý lệnh nạp tiền khách hàng</h2>
+                <p class="panel-desc">Duyệt để tự động cộng số dư vào ví khách hàng tương ứng.</p>
+              </div>
+            </div>
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Mã GD</th>
+                    <th>Khách hàng</th>
+                    <th>Số tiền</th>
+                    <th>Nội dung</th>
+                    <th>Trạng thái</th>
+                    <th class="text-right">Thao tác</th>
+                  </tr>
+                </thead>
+                <tbody id="adminDepositsBody"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- Users Management -->
+          <div class="panel glass-surface glass-glare">
+            <div class="panel-header">
+              <div>
+                <h2 class="panel-title">Danh sách khách hàng &amp; Điều chỉnh số dư</h2>
+                <p class="panel-desc">Nhập số dương để cộng tiền, số âm (VD: -50000) để trừ tiền ví.</p>
+              </div>
+            </div>
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Tài khoản</th>
+                    <th>Email / SĐT</th>
+                    <th>Vai trò</th>
+                    <th>Số dư ví</th>
+                    <th class="text-right">Cộng / Trừ số dư (VNĐ)</th>
+                  </tr>
+                </thead>
+                <tbody id="adminUsersBody"></tbody>
+              </table>
             </div>
           </div>
         </section>
       </main>
+    </div>
+  </div>
+
+  <!-- MODAL: AUTH (LOGIN / REGISTER) -->
+  <div id="authModal" class="modal-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="authModalTitle">
+    <div class="modal-card sm glass-surface">
+      <div class="modal-header">
+        <div>
+          <span class="provider-badge">N/A proxy</span>
+          <h2 id="authModalTitle" class="modal-title">Đăng nhập tài khoản</h2>
+        </div>
+        <button class="icon-btn" data-close="authModal" aria-label="Đóng">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6 6 18M6 6l12 12"/></svg>
+        </button>
+      </div>
+      <div class="modal-body">
+        <div class="pill-tabs full glass-surface" id="authModeTabs">
+          <button type="button" class="pill-tab active" data-auth-mode="login">Đăng nhập</button>
+          <button type="button" class="pill-tab" data-auth-mode="register">Đăng ký mới</button>
+        </div>
+
+        <!-- Login Form -->
+        <form id="loginForm" class="stack-form">
+          <div class="form-group">
+            <label for="loginIdentifier">Tên đăng nhập hoặc Email</label>
+            <input id="loginIdentifier" type="text" class="input" placeholder="VD: user@gmail.com" required autocomplete="username" />
+          </div>
+          <div class="form-group">
+            <label for="loginPassword">Mật khẩu</label>
+            <input id="loginPassword" type="password" class="input" placeholder="Nhập mật khẩu" required autocomplete="current-password" />
+          </div>
+          <button type="submit" id="loginSubmitBtn" class="btn btn-primary btn-block">Đăng nhập ngay</button>
+        </form>
+
+        <!-- Register Form -->
+        <form id="registerForm" class="stack-form hidden">
+          <div class="form-row-2">
+            <div class="form-group">
+              <label for="regUsername">Tên đăng nhập</label>
+              <input id="regUsername" type="text" class="input mono" placeholder="minh_mmo" required autocomplete="username" />
+            </div>
+            <div class="form-group">
+              <label for="regFullName">Họ và tên</label>
+              <input id="regFullName" type="text" class="input" placeholder="Nguyễn Văn A" required />
+            </div>
+          </div>
+          <div class="form-row-2">
+            <div class="form-group">
+              <label for="regEmail">Email</label>
+              <input id="regEmail" type="email" class="input" placeholder="ban@email.com" required autocomplete="email" />
+            </div>
+            <div class="form-group">
+              <label for="regPhone">Số điện thoại (tùy chọn)</label>
+              <input id="regPhone" type="text" class="input" placeholder="09xx xxx xxx" />
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="regPassword">Mật khẩu (tối thiểu 6 ký tự)</label>
+            <input id="regPassword" type="password" class="input" minlength="6" placeholder="••••••••" required autocomplete="new-password" />
+          </div>
+          <button type="submit" id="registerSubmitBtn" class="btn btn-primary btn-block">Tạo tài khoản</button>
+        </form>
+      </div>
     </div>
   </div>
 
@@ -497,7 +717,7 @@
     <div class="modal-card glass-surface">
       <div class="modal-header">
         <div>
-          <span id="orderModalBadge" class="provider-badge">VIETTEL</span>
+          <span id="orderModalBadge" class="provider-badge">XOAY IP</span>
           <h2 id="orderModalTitle" class="modal-title">Mua Proxy</h2>
         </div>
         <button class="icon-btn" data-close="orderModal" aria-label="Đóng">
@@ -596,7 +816,7 @@
         <div id="orderSuccessView" class="order-success hidden">
           <div class="success-icon">✓</div>
           <h3>Đặt mua Proxy thành công!</h3>
-          <p class="muted">Đơn hàng đã được xử lý qua HomeProxy API.</p>
+          <p class="muted">Đơn hàng đã được khởi tạo tự động và lưu vào tài khoản của bạn.</p>
           <div class="bank-details">
             <div class="kv-row"><span>Mã đơn hàng</span><code id="resOrderId" class="mono"></code></div>
             <div class="kv-row"><span>Trạng thái</span><span id="resOrderStatus" class="badge badge-success">SUCCESS</span></div>
@@ -691,6 +911,6 @@
 
   <div id="toastContainer" class="toast-container" aria-live="polite"></div>
 
-  <script src="/app.js" defer></script>
+  <script type="module" src="/js/controllers/appController.js"></script>
 </body>
 </html>

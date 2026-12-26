@@ -1,4 +1,4 @@
-const { handleApiRoute } = require('../lib/homeproxy');
+const { dispatchApi } = require('../routes/apiRouter');
 
 module.exports = async (req, res) => {
   res.setHeader('Cache-Control', 'no-store');
@@ -11,9 +11,7 @@ module.exports = async (req, res) => {
   }
 
   try {
-    const parsedUrl = new URL(req.url, `http://${req.headers.host || 'localhost'}`);
-    const query = Object.fromEntries(parsedUrl.searchParams.entries());
-
+    const parsed = new URL(req.url, `http://${req.headers.host || 'localhost'}`);
     let body = req.body;
     if (typeof body === 'string') {
       try {
@@ -23,23 +21,21 @@ module.exports = async (req, res) => {
       }
     }
 
-    const result = await handleApiRoute({
+    const result = await dispatchApi({
       method: (req.method || 'GET').toUpperCase(),
-      pathname: parsedUrl.pathname,
-      query,
+      pathname: parsed.pathname,
+      query: Object.fromEntries(parsed.searchParams.entries()),
       headers: req.headers || {},
-      body,
+      body: body || {},
     });
 
+    if (result.headers) {
+      for (const [k, v] of Object.entries(result.headers)) res.setHeader(k, v);
+    }
     res.statusCode = result.status || 200;
     res.end(JSON.stringify(result.data));
   } catch (err) {
-    res.statusCode = 502;
-    res.end(
-      JSON.stringify({
-        message: 'Không thể kết nối tới HomeProxy API.',
-        detail: err?.message || String(err),
-      })
-    );
+    res.statusCode = 500;
+    res.end(JSON.stringify({ message: 'Lỗi hệ thống máy chủ.', detail: err?.message || String(err) }));
   }
 };
