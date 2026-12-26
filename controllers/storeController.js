@@ -3,6 +3,34 @@ const { HomeProxyModel } = require('../models/homeproxyModel');
 const { OrderModel } = require('../models/orderModel');
 const { UserModel } = require('../models/userModel');
 
+const DEFAULT_PRICE_OVERRIDES = {
+  'fe35e88e-3347-4fda-ba15-2ea43a18c2d6': { price: 6000, originPrice: 8000 },
+  '78e1adbb-08db-490e-a638-82bf97b6312a': { price: 35000, originPrice: 45000 },
+  '2f80bba0-c495-4787-901d-8543f94fd855': { price: 139000, originPrice: 179000 },
+};
+
+function getPriceOverrides() {
+  const merged = {};
+  for (const [k, v] of Object.entries(DEFAULT_PRICE_OVERRIDES)) merged[k] = { ...v };
+  const raw = getSetting('price_overrides', '');
+  if (raw) {
+    try {
+      const saved = JSON.parse(raw);
+      if (saved && typeof saved === 'object') {
+        for (const [k, v] of Object.entries(saved)) {
+          if (v && Number(v.price) > 0) {
+            merged[String(k)] = {
+              price: Math.round(Number(v.price)),
+              originPrice: Math.round(Number(v.originPrice || v.price)),
+            };
+          }
+        }
+      }
+    } catch {}
+  }
+  return merged;
+}
+
 function getMarkupPercent() {
   const val = Number(getSetting('markup_percent', '0'));
   return Number.isFinite(val) && val > 0 ? val : 0;
@@ -12,6 +40,17 @@ function applyMarkup(price, markup) {
   const base = Number(price) || 0;
   if (markup <= 0) return Math.round(base);
   return Math.round((base * (1 + markup / 100)) / 100) * 100;
+}
+
+function resolveProductPricing(product, markup, overrides) {
+  const pid = String(product?.id || '');
+  const ov = overrides[pid];
+  if (ov && ov.price > 0) {
+    return { price: ov.price, originPrice: Math.max(ov.price, ov.originPrice || ov.price) };
+  }
+  const basePrice = Number(product?.price) || 0;
+  const baseOrigin = Number(product?.originPrice) || basePrice;
+  return { price: applyMarkup(basePrice, markup), originPrice: applyMarkup(baseOrigin, markup) };
 }
 
 function billingFixedDays(product) {
@@ -46,14 +85,14 @@ const StoreController = {
       return { status, data: { message: data?.message || 'Không thể tải danh sách gói proxy.' } };
     }
     const markup = getMarkupPercent();
+    const overrides = getPriceOverrides();
     const products = (data?.data || []).map((p) => {
       const { merchant, ...rest } = p;
-      const basePrice = Number(p.price) || 0;
-      const baseOrigin = Number(p.originPrice) || basePrice;
+      const pricing = resolveProductPricing(p, markup, overrides);
       return {
         ...rest,
-        price: applyMarkup(basePrice, markup),
-        originPrice: applyMarkup(baseOrigin, markup),
+        price: pricing.price,
+        originPrice: pricing.originPrice,
       };
     });
     return { status: 200, data: { data: products, total: products.length, hasNextPage: false } };
@@ -83,7 +122,8 @@ const StoreController = {
     if (!product) return { status: 404, data: { message: 'Gói proxy không tồn tại hoặc đã ngừng bán.' } };
 
     const markup = getMarkupPercent();
-    const unitPrice = applyMarkup(product.price, markup);
+    const overrides = getPriceOverrides();
+    const unitPrice = resolveProductPricing(product, markup, overrides).price;
     const fixedDays = billingFixedDays(product);
     const quantity = Math.max(1, Math.min(200, Number(reqItem.quantity) || 1));
     const days = fixedDays || Math.max(1, Math.min(365, Number(reqItem.dayOfUse) || 1));
@@ -161,4 +201,4 @@ const StoreController = {
   },
 };
 
-module.exports = { StoreController };
+module.exports = { StoreController, getPriceOverrides };

@@ -1,7 +1,7 @@
-import { $, escapeHtml, formatVND } from './helpers.js';
+import { $, classifyProduct, escapeHtml, formatVND, getDisplayTitle } from './helpers.js';
 
 export const AdminView = {
-  renderOverview(data) {
+  renderOverview(data, products = []) {
     if (!data) return;
     const stats = data.stats || {};
     $('#admRevenue').textContent = formatVND(stats.totalRevenue || 0);
@@ -16,6 +16,26 @@ export const AdminView = {
     $('#markupPercentInput').value = String(data.markupPercent ?? 0);
     if ($('#bannerUrlInput')) $('#bannerUrlInput').value = data.bannerUrl || '';
     if ($('#bannerLinkInput')) $('#bannerLinkInput').value = data.bannerLink || '';
+
+    // Render per-package price editor (Rotating Proxies)
+    const priceBody = $('#adminPricesBody');
+    if (priceBody) {
+      const rotateProds = products
+        .filter((p) => classifyProduct(p) === 'rotate')
+        .sort((a, b) => (Number(a.price) || 0) - (Number(b.price) || 0));
+      priceBody.innerHTML = rotateProds
+        .map((p) => `
+          <tr>
+            <td>
+              <div style="font-weight:700">${escapeHtml(getDisplayTitle(p))}</div>
+              <div class="tbl-sub mono">${escapeHtml(p.id)}</div>
+            </td>
+            <td><input type="number" class="input mono adm-price-input" data-pid="${escapeHtml(p.id)}" value="${Number(p.price) || 0}" step="1000" min="1000" style="width:130px;height:34px" /></td>
+            <td><input type="number" class="input mono adm-orig-input" data-pid="${escapeHtml(p.id)}" value="${Number(p.originPrice) || Number(p.price) || 0}" step="1000" min="1000" style="width:130px;height:34px" /></td>
+            <td class="text-right"><button class="btn btn-primary btn-xs adm-price-btn" data-pid="${escapeHtml(p.id)}">Lưu giá</button></td>
+          </tr>`)
+        .join('') || `<tr><td colspan="4" class="text-center muted" style="padding:18px">Đang tải danh sách gói...</td></tr>`;
+    }
 
     // Render deposits table
     const depBody = $('#adminDepositsBody');

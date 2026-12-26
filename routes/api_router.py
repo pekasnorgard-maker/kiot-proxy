@@ -35,6 +35,7 @@ ROUTES = [
     ("POST", re.compile(r"^/admin/users/(?P<id>\d+)/balance$"), AdminController.adjust_user_balance),
     ("POST", re.compile(r"^/admin/settings/markup$"), AdminController.update_markup),
     ("POST", re.compile(r"^/admin/settings/banner$"), AdminController.update_banner),
+    ("POST", re.compile(r"^/admin/settings/price$"), AdminController.update_product_price),
 ]
 
 

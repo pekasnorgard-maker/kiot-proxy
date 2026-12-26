@@ -184,7 +184,7 @@ const AppController = {
     try {
       const data = await StoreModel.fetchAdminOverview();
       StoreModel.state.adminData = data;
-      AdminView.renderOverview(data);
+      AdminView.renderOverview(data, StoreModel.state.products);
     } catch (err) {
       showToast(err.message, 'error');
     }
@@ -699,6 +699,25 @@ const AppController = {
         showToast(res.message, 'success');
       } catch (err) {
         showToast(err.message, 'error');
+      }
+    });
+    $('#adminPricesBody').addEventListener('click', async (e) => {
+      const btn = e.target.closest('.adm-price-btn');
+      if (!btn) return;
+      const pid = btn.dataset.pid;
+      const price = Number($(`.adm-price-input[data-pid="${pid}"]`)?.value || 0);
+      const orig = Number($(`.adm-orig-input[data-pid="${pid}"]`)?.value || price);
+      if (price < 1000) return showToast('Giá bán phải từ 1.000đ trở lên.', 'warn');
+      btn.disabled = true;
+      try {
+        const res = await StoreModel.updateProductPrice(pid, price, orig);
+        showToast(res.message, 'success');
+        await this.loadProducts();
+        await this.loadAdmin();
+      } catch (err) {
+        showToast(err.message, 'error');
+      } finally {
+        btn.disabled = false;
       }
     });
     $('#adminDepositsBody').addEventListener('click', async (e) => {

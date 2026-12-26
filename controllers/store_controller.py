@@ -1,7 +1,33 @@
+import json
 from models.database import db
 from models.homeproxy_model import HomeProxyModel
 from models.order_model import OrderModel
 from models.user_model import UserModel
+
+# Default Mức 2 (Cắn sâu đẹp) retail prices for Rotating Proxies
+DEFAULT_PRICE_OVERRIDES = {
+    "fe35e88e-3347-4fda-ba15-2ea43a18c2d6": {"price": 6000, "originPrice": 8000},     # Proxy Xoay 1 ngày (gốc 3k -> lãi 3k)
+    "78e1adbb-08db-490e-a638-82bf97b6312a": {"price": 35000, "originPrice": 45000},   # Proxy Xoay 1 tuần (gốc 21k -> lãi 14k)
+    "2f80bba0-c495-4787-901d-8543f94fd855": {"price": 139000, "originPrice": 179000}, # Proxy Xoay 1 tháng (gốc 90k -> lãi 49k)
+}
+
+
+def get_price_overrides() -> dict:
+    raw = db.get_setting("price_overrides", "")
+    merged = {k: dict(v) for k, v in DEFAULT_PRICE_OVERRIDES.items()}
+    if raw:
+        try:
+            saved = json.loads(raw)
+            if isinstance(saved, dict):
+                for k, v in saved.items():
+                    if isinstance(v, dict) and int(v.get("price") or 0) > 0:
+                        merged[str(k)] = {
+                            "price": int(v["price"]),
+                            "originPrice": int(v.get("originPrice") or v["price"]),
+                        }
+        except Exception:
+            pass
+    return merged
 
 
 def _get_markup_percent() -> float:
@@ -15,8 +41,19 @@ def _apply_markup(price: int, markup: float) -> int:
     if markup <= 0:
         return int(price)
     raw = int(round(price * (1.0 + markup / 100.0)))
-    # Round nicely to nearest 100 VND for commercial pricing
     return int(round(raw / 100.0) * 100)
+
+
+def resolve_product_pricing(product: dict, markup: float, overrides: dict):
+    pid = str(product.get("id") or "")
+    base_price = int(product.get("price") or 0)
+    base_origin = int(product.get("originPrice") or base_price)
+    ov = overrides.get(pid)
+    if ov and int(ov.get("price") or 0) > 0:
+        sell = int(ov["price"])
+        orig = max(sell, int(ov.get("originPrice") or sell))
+        return sell, orig
+    return _apply_markup(base_price, markup), _apply_markup(base_origin, markup)
 
 
 def _billing_fixed_days(product: dict):
@@ -52,13 +89,13 @@ class StoreController:
             return status, {"message": data.get("message") or "Không thể tải danh sách gói proxy."}, {}
 
         markup = _get_markup_percent()
+        overrides = get_price_overrides()
         products = []
         for p in data.get("data") or []:
             item = dict(p)
-            base_price = int(p.get("price") or 0)
-            base_origin = int(p.get("originPrice") or base_price)
-            item["price"] = _apply_markup(base_price, markup)
-            item["originPrice"] = _apply_markup(base_origin, markup)
+            sell_price, sell_origin = resolve_product_pricing(p, markup, overrides)
+            item["price"] = sell_price
+            item["originPrice"] = sell_origin
             # Strip supplier internal merchant metadata from public catalog
             item.pop("merchant", None)
             products.append(item)
@@ -103,7 +140,8 @@ class StoreController:
             return 404, {"message": "Gói proxy không tồn tại hoặc đã ngừng bán."}, {}
 
         markup = _get_markup_percent()
-        unit_price = _apply_markup(int(product.get("price") or 0), markup)
+        overrides = get_price_overrides()
+        unit_price, _ = resolve_product_pricing(product, markup, overrides)
         fixed_days = _billing_fixed_days(product)
         quantity = max(1, min(200, int(req_item.get("quantity") or 1)))
         days = fixed_days if fixed_days else max(1, min(365, int(req_item.get("dayOfUse") or 1)))

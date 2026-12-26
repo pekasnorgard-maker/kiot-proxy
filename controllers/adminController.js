@@ -2,6 +2,7 @@ const { getSetting, setSetting } = require('../models/database');
 const { HomeProxyModel } = require('../models/homeproxyModel');
 const { OrderModel } = require('../models/orderModel');
 const { UserModel } = require('../models/userModel');
+const { getPriceOverrides } = require('./storeController');
 
 function requireAdmin(ctx) {
   if (!ctx.user) return { status: 401, data: { message: 'Vui lòng đăng nhập.' } };
@@ -34,6 +35,7 @@ const AdminController = {
       data: {
         stats,
         markupPercent,
+        priceOverrides: getPriceOverrides(),
         bannerUrl: getSetting('banner_url', '/assets/banner.jpg'),
         bannerLink: getSetting('banner_link', 'https://baothu24.site'),
         supplierStatus,
@@ -110,6 +112,24 @@ const AdminController = {
         bannerUrl,
         bannerLink,
       },
+    };
+  },
+
+  async updateProductPrice(ctx) {
+    const err = requireAdmin(ctx);
+    if (err) return err;
+    const pid = String(ctx.body?.productId || '').trim();
+    const price = Math.round(Number(ctx.body?.price) || 0);
+    const originPrice = Math.round(Number(ctx.body?.originPrice) || price);
+    if (!pid || price < 1000) {
+      return { status: 422, data: { message: 'Thiếu mã sản phẩm hoặc giá bán phải >= 1,000đ.' } };
+    }
+    const overrides = getPriceOverrides();
+    overrides[pid] = { price, originPrice: Math.max(price, originPrice) };
+    setSetting('price_overrides', JSON.stringify(overrides));
+    return {
+      status: 200,
+      data: { message: `Đã cập nhật giá bán gói: ${price.toLocaleString('vi-VN')}đ!`, priceOverrides: overrides },
     };
   },
 };

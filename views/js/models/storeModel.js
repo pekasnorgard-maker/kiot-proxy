@@ -143,4 +143,10 @@ export const StoreModel = {
       body: { bannerUrl, bannerLink },
     });
   },
+  updateProductPrice(productId, price, originPrice) {
+    return this.request('/api/admin/settings/price', {
+      method: 'POST',
+      body: { productId, price, originPrice },
+    });
+  },
 };

@@ -1,7 +1,9 @@
+import json
 from models.database import db
 from models.homeproxy_model import HomeProxyModel
 from models.order_model import OrderModel
 from models.user_model import UserModel
+from controllers.store_controller import get_price_overrides
 
 
 class AdminController:
@@ -36,6 +38,7 @@ class AdminController:
         return 200, {
             "stats": stats,
             "markupPercent": markup,
+            "priceOverrides": get_price_overrides(),
             "bannerUrl": db.get_setting("banner_url", "/assets/banner.jpg"),
             "bannerLink": db.get_setting("banner_link", "https://baothu24.site"),
             "supplierStatus": supplier_status,
@@ -126,3 +129,23 @@ class AdminController:
             "bannerUrl": url,
             "bannerLink": link,
         }, {}
+
+    @staticmethod
+    def update_product_price(ctx: dict):
+        err = AdminController._require_admin(ctx)
+        if err:
+            return err[0], err[1], {}
+        body = ctx.get("body") or {}
+        pid = str(body.get("productId") or "").strip()
+        try:
+            price = int(round(float(body.get("price") or 0)))
+            origin_price = int(round(float(body.get("originPrice") or price)))
+        except Exception:
+            return 422, {"message": "Giá bán không hợp lệ."}, {}
+        if not pid or price < 1000:
+            return 422, {"message": "Thiếu mã sản phẩm hoặc giá bán phải >= 1,000đ."}, {}
+
+        overrides = get_price_overrides()
+        overrides[pid] = {"price": price, "originPrice": max(price, origin_price)}
+        db.set_setting("price_overrides", json.dumps(overrides))
+        return 200, {"message": f"Đã cập nhật giá bán gói: {price:,}đ!", "priceOverrides": overrides}, {}
