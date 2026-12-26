@@ -9,7 +9,7 @@ const LS_THEME = 'naproxy_theme';
 const LS_LAST_KEY = 'naproxy_last_rotate_key';
 
 const PAGE_META = {
-  store: ['Mua Proxy', 'IP sạch dân cư & datacenter kích hoạt tức thì 24/7'],
+  store: ['Mua Proxy', 'Proxy Xoay IP Dân Cư Việt Nam kích hoạt tức thì 24/7'],
   proxies: ['Proxy đã mua', 'Quản lý danh sách proxy, xoay IP, đổi tài khoản và gia hạn tự động'],
   'key-rotate': ['Công cụ Key Xoay', 'Kiểm tra trạng thái & xoay IP trực tiếp qua Key Xoay'],
   deposit: ['Nạp tiền QR', 'Tạo lệnh chuyển khoản ngân hàng kèm mã QR cộng số dư ví'],

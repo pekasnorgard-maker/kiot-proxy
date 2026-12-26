@@ -12,6 +12,9 @@ import {
   randomAlphaNum,
 } from './helpers.js';
 
+// Temporarily show only Rotating Proxies (set to false to re-enable all categories)
+export const ROTATE_ONLY_MODE = true;
+
 export const StoreView = {
   renderBanner(bannerUrl = '', bannerLink = '') {
     const url = String(bannerUrl || '').trim();
@@ -53,8 +56,9 @@ export const StoreView = {
   },
 
   updateCategoryCounts(products) {
-    const counts = { all: products.length, rotate: 0, 'static-vn': 0, datacenter: 0, combo: 0 };
-    for (const p of products) {
+    const visible = ROTATE_ONLY_MODE ? products.filter((p) => classifyProduct(p) === 'rotate') : products;
+    const counts = { all: visible.length, rotate: 0, 'static-vn': 0, datacenter: 0, combo: 0 };
+    for (const p of visible) {
       const c = classifyProduct(p);
       if (counts[c] !== undefined) counts[c]++;
     }
@@ -62,14 +66,16 @@ export const StoreView = {
       const el = $(`[data-count="${k}"]`);
       if (el) el.textContent = String(v);
     });
-    $('#navProductCount').textContent = String(products.length);
-    $('#statProducts').textContent = String(products.length);
+    $('#navProductCount').textContent = String(visible.length);
+    $('#statProducts').textContent = String(visible.length);
   },
 
   renderProducts(state) {
-    let list = [...state.products];
+    let list = ROTATE_ONLY_MODE
+      ? state.products.filter((p) => classifyProduct(p) === 'rotate')
+      : [...state.products];
 
-    if (state.activeCategory !== 'all') {
+    if (!ROTATE_ONLY_MODE && state.activeCategory !== 'all') {
       list = list.filter((p) => classifyProduct(p) === state.activeCategory);
     }
 
