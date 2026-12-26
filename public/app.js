@@ -317,7 +317,7 @@
       const disc = (p) => (p.originPrice > p.price ? (p.originPrice - p.price) / p.originPrice : 0);
       list.sort((a, b) => disc(b) - disc(a));
     } else {
-      const order = { 'static-vn': 1, rotate: 2, datacenter: 3, combo: 4 };
+      const order = { rotate: 1, 'static-vn': 2, datacenter: 3, combo: 4 };
       list.sort((a, b) => (order[classifyProduct(a)] || 9) - (order[classifyProduct(b)] || 9) || (a.price - b.price));
     }
 
@@ -351,11 +351,21 @@
                 ? ['Băng thông không giới hạn', 'Uptime 99.9% tốc độ cao', 'Hỗ trợ HTTP & SOCKS5']
                 : ['IP dân cư Việt Nam sạch 100%', 'Hỗ trợ HTTP & SOCKS5', 'Đổi mật khẩu & gia hạn linh hoạt'];
 
+        const isRotate = cls === 'rotate';
+        const rightBadge = discountPct > 0
+          ? `<span class="discount-badge">-${discountPct}%</span>`
+          : isRotate
+            ? `<span class="featured-tag">Nổi bật</span>`
+            : `<span class="badge badge-neutral">${escapeHtml(p.category?.categorytype?.name || 'Proxy')}</span>`;
+
         return `
-          <article class="product-card">
+          <article class="product-card${isRotate ? ' featured-rotate' : ''}">
             <div class="product-top">
-              <span class="provider-badge ${badgeCls}">${escapeHtml(badgeText)}</span>
-              ${discountPct > 0 ? `<span class="discount-badge">-${discountPct}%</span>` : `<span class="badge badge-neutral">${escapeHtml(p.category?.categorytype?.name || 'Proxy')}</span>`}
+              <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap">
+                <span class="provider-badge ${badgeCls}">${escapeHtml(badgeText)}</span>
+                ${isRotate && discountPct > 0 ? '<span class="featured-tag">Nổi bật</span>' : ''}
+              </div>
+              ${rightBadge}
             </div>
             <div>
               <h3 class="product-title">${escapeHtml(getDisplayTitle(p))}</h3>
