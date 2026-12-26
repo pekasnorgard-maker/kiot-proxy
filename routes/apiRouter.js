@@ -26,6 +26,7 @@ const ROUTES = [
   ['POST', /^\/admin\/deposits\/(?<id>\d+)\/review$/, AdminController.approveDeposit],
   ['POST', /^\/admin\/users\/(?<id>\d+)\/balance$/, AdminController.adjustUserBalance],
   ['POST', /^\/admin\/settings\/markup$/, AdminController.updateMarkup],
+  ['POST', /^\/admin\/settings\/banner$/, AdminController.updateBanner],
 ];
 
 function parseCookies(cookieHeader = '') {

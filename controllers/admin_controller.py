@@ -36,6 +36,8 @@ class AdminController:
         return 200, {
             "stats": stats,
             "markupPercent": markup,
+            "bannerUrl": db.get_setting("banner_url", ""),
+            "bannerLink": db.get_setting("banner_link", ""),
             "supplierStatus": supplier_status,
             "supplierBalance": supplier_balance,
             "users": UserModel.list_all(),
@@ -108,3 +110,19 @@ class AdminController:
 
         db.set_setting("markup_percent", str(markup))
         return 200, {"message": f"Đã cập nhật biên lợi nhuận bán lẻ: +{markup}%.", "markupPercent": markup}, {}
+
+    @staticmethod
+    def update_banner(ctx: dict):
+        err = AdminController._require_admin(ctx)
+        if err:
+            return err[0], err[1], {}
+        body = ctx.get("body") or {}
+        url = str(body.get("bannerUrl") or "").strip()
+        link = str(body.get("bannerLink") or "").strip()
+        db.set_setting("banner_url", url)
+        db.set_setting("banner_link", link)
+        return 200, {
+            "message": "Đã cập nhật Banner trang chủ!" if url else "Đã gỡ ảnh Banner (hiển thị khung chờ).",
+            "bannerUrl": url,
+            "bannerLink": link,
+        }, {}

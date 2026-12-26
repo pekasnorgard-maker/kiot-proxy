@@ -30,6 +30,8 @@ const StoreController = {
         brand: 'N/A proxy',
         mode: 'commercial',
         supplierConnected: HomeProxyModel.isConfigured(),
+        bannerUrl: getSetting('banner_url', ''),
+        bannerLink: getSetting('banner_link', ''),
       },
     };
   },

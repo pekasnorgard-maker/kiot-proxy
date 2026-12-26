@@ -137,4 +137,10 @@ export const StoreModel = {
       body: { markupPercent },
     });
   },
+  updateBanner(bannerUrl, bannerLink) {
+    return this.request('/api/admin/settings/banner', {
+      method: 'POST',
+      body: { bannerUrl, bannerLink },
+    });
+  },
 };

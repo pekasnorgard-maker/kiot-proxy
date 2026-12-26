@@ -13,6 +13,32 @@ import {
 } from './helpers.js';
 
 export const StoreView = {
+  renderBanner(bannerUrl = '', bannerLink = '') {
+    const url = String(bannerUrl || '').trim();
+    const link = String(bannerLink || '').trim();
+    const mediaEl = $('#storeBannerLink');
+    const imgEl = $('#storeBannerImg');
+    const phEl = $('#storeBannerPlaceholder');
+    if (!mediaEl || !imgEl || !phEl) return;
+
+    if (url) {
+      imgEl.src = url;
+      if (link) {
+        mediaEl.href = link;
+        mediaEl.style.pointerEvents = 'auto';
+      } else {
+        mediaEl.removeAttribute('href');
+        mediaEl.style.pointerEvents = 'none';
+      }
+      mediaEl.classList.remove('hidden');
+      phEl.classList.add('hidden');
+    } else {
+      imgEl.removeAttribute('src');
+      mediaEl.classList.add('hidden');
+      phEl.classList.remove('hidden');
+    }
+  },
+
   renderSkeletons() {
     $('#productGrid').innerHTML = Array.from({ length: 6 }, () => '<div class="skeleton-card"></div>').join('');
   },

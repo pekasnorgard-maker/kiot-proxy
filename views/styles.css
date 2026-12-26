@@ -463,9 +463,78 @@ button, input, select, textarea { font-family: inherit; color: inherit; }
 @keyframes viewFade { from { opacity: 0; transform: translateY(10px) scale(0.99); } to { opacity: 1; transform: translateY(0) scale(1); } }
 
 /* ==========================================================================
+   Storefront Promo Banner Slot
+   ========================================================================== */
+.banner-slot {
+  border-radius: var(--r-xl);
+  overflow: hidden;
+  min-height: 168px;
+  display: flex;
+  align-items: stretch;
+  justify-content: center;
+  transition: transform 0.25s var(--ease-spring), box-shadow 0.25s;
+}
+.banner-slot:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--glass-shadow-lg), var(--glass-inner);
+}
+.banner-media {
+  display: block;
+  width: 100%;
+  max-height: 260px;
+  overflow: hidden;
+}
+.banner-media img {
+  width: 100%;
+  height: 100%;
+  max-height: 260px;
+  object-fit: cover;
+  display: block;
+}
+.banner-placeholder {
+  width: 100%;
+  margin: 12px;
+  padding: 26px 20px;
+  border-radius: calc(var(--r-xl) - 10px);
+  border: 1.5px dashed rgba(6, 24, 44, 0.18);
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.26), rgba(56, 189, 248, 0.10), rgba(16, 185, 129, 0.10));
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  gap: 6px;
+}
+[data-theme="dark"] .banner-placeholder {
+  border-color: rgba(255, 255, 255, 0.18);
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.05), rgba(56, 189, 248, 0.08), rgba(16, 185, 129, 0.06));
+}
+.banner-placeholder-badge {
+  font-size: 10.5px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  padding: 4px 12px;
+  border-radius: var(--r-pill);
+  background: var(--glass-fill-strong);
+  border: 1px solid rgba(255, 255, 255, 0.65);
+  color: var(--text-secondary);
+}
+[data-theme="dark"] .banner-placeholder-badge { border-color: rgba(255, 255, 255, 0.2); }
+.banner-placeholder-title {
+  font-size: 17px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+.banner-placeholder-sub {
+  font-size: 12.5px;
+  color: var(--text-muted);
+}
+
+/* ==========================================================================
    KPI Stat Cards
    ========================================================================== */
 .stats-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 15px; }
+.stats-grid.cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 .stat-card {
   display: flex; align-items: center; gap: 14px;
   padding: 18px; border-radius: var(--r-lg); overflow: hidden;

@@ -94,13 +94,22 @@ const AppController = {
   },
 
   async refreshAll() {
-    await Promise.all([this.loadAuth(), this.loadProducts()]);
+    await Promise.all([this.loadHealth(), this.loadAuth(), this.loadProducts()]);
     const { state } = StoreModel;
     if (state.user) {
       await this.loadProxies(true);
       if (state.view === 'deposit') await this.loadDeposits();
       if (state.view === 'account') await this.loadOrders();
       if (state.user.role === 'admin') await this.loadAdmin();
+    }
+  },
+
+  async loadHealth() {
+    try {
+      const res = await StoreModel.fetchHealth();
+      StoreView.renderBanner(res.bannerUrl || '', res.bannerLink || '');
+    } catch {
+      StoreView.renderBanner('', '');
     }
   },
 
@@ -122,10 +131,8 @@ const AppController = {
       StoreModel.state.products = Array.isArray(res.data) ? res.data : [];
       StoreView.updateCategoryCounts(StoreModel.state.products);
       StoreView.renderProducts(StoreModel.state);
-      $('#statSystemStatus').textContent = 'Hoạt động 24/7';
     } catch (err) {
       StoreView.renderError(err.message);
-      $('#statSystemStatus').textContent = 'Đang bảo trì';
     }
   },
 
@@ -669,6 +676,27 @@ const AppController = {
         const res = await StoreModel.updateMarkup(Number($('#markupPercentInput').value) || 0);
         showToast(res.message, 'success');
         await this.loadProducts();
+      } catch (err) {
+        showToast(err.message, 'error');
+      }
+    });
+    $('#bannerForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      try {
+        const res = await StoreModel.updateBanner($('#bannerUrlInput').value.trim(), $('#bannerLinkInput').value.trim());
+        StoreView.renderBanner(res.bannerUrl, res.bannerLink);
+        showToast(res.message, 'success');
+      } catch (err) {
+        showToast(err.message, 'error');
+      }
+    });
+    $('#clearBannerBtn').addEventListener('click', async () => {
+      try {
+        const res = await StoreModel.updateBanner('', '');
+        $('#bannerUrlInput').value = '';
+        $('#bannerLinkInput').value = '';
+        StoreView.renderBanner('', '');
+        showToast(res.message, 'success');
       } catch (err) {
         showToast(err.message, 'error');
       }

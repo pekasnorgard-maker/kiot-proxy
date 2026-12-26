@@ -34,6 +34,8 @@ const AdminController = {
       data: {
         stats,
         markupPercent,
+        bannerUrl: getSetting('banner_url', ''),
+        bannerLink: getSetting('banner_link', ''),
         supplierStatus,
         supplierBalance,
         users: UserModel.listAll(),
@@ -92,6 +94,23 @@ const AdminController = {
     }
     setSetting('markup_percent', String(markup));
     return { status: 200, data: { message: `Đã cập nhật biên lợi nhuận bán lẻ: +${markup}%.`, markupPercent: markup } };
+  },
+
+  async updateBanner(ctx) {
+    const err = requireAdmin(ctx);
+    if (err) return err;
+    const bannerUrl = String(ctx.body?.bannerUrl || '').trim();
+    const bannerLink = String(ctx.body?.bannerLink || '').trim();
+    setSetting('banner_url', bannerUrl);
+    setSetting('banner_link', bannerLink);
+    return {
+      status: 200,
+      data: {
+        message: bannerUrl ? 'Đã cập nhật Banner trang chủ!' : 'Đã gỡ ảnh Banner (hiển thị khung chờ).',
+        bannerUrl,
+        bannerLink,
+      },
+    };
   },
 };
 

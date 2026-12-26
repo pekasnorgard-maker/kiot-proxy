@@ -116,10 +116,6 @@
 
       <div class="sidebar-footer">
         <button id="sidebarLogoutBtn" class="btn btn-ghost btn-sm btn-block hidden">Đăng xuất</button>
-        <div class="api-pill">
-          <span class="pulse-dot"></span>
-          <span>Hệ thống tự động 24/7</span>
-        </div>
       </div>
     </aside>
 
@@ -155,7 +151,19 @@
       <main class="content">
         <!-- VIEW 1: STOREFRONT -->
         <section id="view-store" class="view active">
-          <div class="stats-grid">
+          <!-- Promo Banner Slot (Ready for custom banner image) -->
+          <div id="storeBannerSlot" class="banner-slot glass-surface glass-glare">
+            <a id="storeBannerLink" class="banner-media hidden" href="#" target="_blank" rel="noopener noreferrer">
+              <img id="storeBannerImg" alt="Banner N/A proxy" />
+            </a>
+            <div id="storeBannerPlaceholder" class="banner-placeholder">
+              <div class="banner-placeholder-badge">BANNER SLOT · N/A PROXY</div>
+              <div class="banner-placeholder-title">Khu vực đặt Banner Quảng Cáo / Khuyến Mãi</div>
+              <div class="banner-placeholder-sub">Kích thước đề xuất: <code class="mono">1200 × 260 px</code> · Có thể gắn link ảnh trực tiếp trong Bảng điều khiển Admin</div>
+            </div>
+          </div>
+
+          <div class="stats-grid cols-3">
             <div class="stat-card glass-surface glass-glare">
               <div class="stat-icon emerald">
                 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12V7H5a2 2 0 0 1 0-4h14v4"/><path d="M3 5v14a2 2 0 0 0 2 2h16v-5"/><path d="M18 12a2 2 0 0 0 0 4h4v-4Z"/></svg>
@@ -181,15 +189,6 @@
               <div>
                 <div class="stat-label">Proxy đang sở hữu</div>
                 <div id="statOwned" class="stat-value">0</div>
-              </div>
-            </div>
-            <div class="stat-card glass-surface glass-glare">
-              <div class="stat-icon amber">
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z"/></svg>
-              </div>
-              <div>
-                <div class="stat-label">Trạng thái hệ thống</div>
-                <div id="statSystemStatus" class="stat-value text-sm text-emerald">Hoạt động 24/7</div>
               </div>
             </div>
           </div>
@@ -582,17 +581,46 @@
             </div>
           </div>
 
-          <!-- Pricing Markup Control -->
-          <div class="panel glass-surface glass-glare">
-            <div class="panel-header wrap">
-              <div>
-                <h2 class="panel-title">Cấu hình biên lợi nhuận bán lẻ (%)</h2>
-                <p class="panel-desc">Tự động cộng thêm % vào giá gốc nhà cung cấp cho toàn bộ cửa hàng.</p>
+          <!-- Pricing Markup & Banner Config -->
+          <div class="split-grid">
+            <div class="panel glass-surface glass-glare">
+              <div class="panel-header wrap">
+                <div>
+                  <h2 class="panel-title">Biên lợi nhuận bán lẻ (%)</h2>
+                  <p class="panel-desc">Tự động cộng thêm % vào giá gốc nhà cung cấp.</p>
+                </div>
+                <form id="markupForm" class="toolbar-right">
+                  <input id="markupPercentInput" type="number" min="0" max="500" step="1" class="input mono" style="width:110px" value="0" />
+                  <button type="submit" class="btn btn-primary btn-sm">Áp dụng %</button>
+                </form>
               </div>
-              <form id="markupForm" class="toolbar-right">
-                <input id="markupPercentInput" type="number" min="0" max="500" step="1" class="input mono" style="width:120px" value="0" />
-                <button type="submit" class="btn btn-primary btn-sm">Áp dụng %</button>
-              </form>
+            </div>
+
+            <div class="panel glass-surface glass-glare">
+              <div class="panel-header">
+                <div>
+                  <h2 class="panel-title">Cấu hình Banner trang chủ</h2>
+                  <p class="panel-desc">Dán link ảnh banner (1200×260 px) và link đích khi click.</p>
+                </div>
+              </div>
+              <div class="panel-body">
+                <form id="bannerForm" class="stack-form">
+                  <div class="form-row-2">
+                    <div class="form-group">
+                      <label for="bannerUrlInput">Link ảnh Banner (URL)</label>
+                      <input id="bannerUrlInput" type="url" class="input" placeholder="https://.../banner.png" />
+                    </div>
+                    <div class="form-group">
+                      <label for="bannerLinkInput">Link khi bấm vào Banner (tùy chọn)</label>
+                      <input id="bannerLinkInput" type="url" class="input" placeholder="https://t.me/..." />
+                    </div>
+                  </div>
+                  <div class="btn-row">
+                    <button type="submit" class="btn btn-primary btn-sm">Lưu Banner</button>
+                    <button type="button" id="clearBannerBtn" class="btn btn-ghost btn-sm">Xóa Banner</button>
+                  </div>
+                </form>
+              </div>
             </div>
           </div>
 

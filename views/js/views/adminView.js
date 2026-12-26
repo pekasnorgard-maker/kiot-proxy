@@ -14,6 +14,8 @@ export const AdminView = {
         ? formatVND(data.supplierBalance)
         : data.supplierStatus || 'Chưa kết nối';
     $('#markupPercentInput').value = String(data.markupPercent ?? 0);
+    if ($('#bannerUrlInput')) $('#bannerUrlInput').value = data.bannerUrl || '';
+    if ($('#bannerLinkInput')) $('#bannerLinkInput').value = data.bannerLink || '';
 
     // Render deposits table
     const depBody = $('#adminDepositsBody');

@@ -36,6 +36,8 @@ class StoreController:
             "brand": "N/A proxy",
             "mode": "commercial",
             "supplierConnected": HomeProxyModel.is_configured(),
+            "bannerUrl": db.get_setting("banner_url", ""),
+            "bannerLink": db.get_setting("banner_link", ""),
         }, {}
 
     @staticmethod
