@@ -31,13 +31,15 @@ def _billing_fixed_days(product: dict):
 class StoreController:
     @staticmethod
     def health(ctx: dict):
+        banner_url = db.get_setting("banner_url", "/assets/banner.jpg")
+        banner_link = db.get_setting("banner_link", "https://baothu24.site")
         return 200, {
             "ok": True,
             "brand": "N/A proxy",
             "mode": "commercial",
             "supplierConnected": HomeProxyModel.is_configured(),
-            "bannerUrl": db.get_setting("banner_url", ""),
-            "bannerLink": db.get_setting("banner_link", ""),
+            "bannerUrl": banner_url,
+            "bannerLink": banner_link,
         }, {}
 
     @staticmethod

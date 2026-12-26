@@ -30,8 +30,8 @@ const StoreController = {
         brand: 'N/A proxy',
         mode: 'commercial',
         supplierConnected: HomeProxyModel.isConfigured(),
-        bannerUrl: getSetting('banner_url', ''),
-        bannerLink: getSetting('banner_link', ''),
+        bannerUrl: getSetting('banner_url', '/assets/banner.jpg'),
+        bannerLink: getSetting('banner_link', 'https://baothu24.site'),
       },
     };
   },

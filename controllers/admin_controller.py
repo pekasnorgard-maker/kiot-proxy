@@ -36,8 +36,8 @@ class AdminController:
         return 200, {
             "stats": stats,
             "markupPercent": markup,
-            "bannerUrl": db.get_setting("banner_url", ""),
-            "bannerLink": db.get_setting("banner_link", ""),
+            "bannerUrl": db.get_setting("banner_url", "/assets/banner.jpg"),
+            "bannerLink": db.get_setting("banner_link", "https://baothu24.site"),
             "supplierStatus": supplier_status,
             "supplierBalance": supplier_balance,
             "users": UserModel.list_all(),

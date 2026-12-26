@@ -34,8 +34,8 @@ const AdminController = {
       data: {
         stats,
         markupPercent,
-        bannerUrl: getSetting('banner_url', ''),
-        bannerLink: getSetting('banner_link', ''),
+        bannerUrl: getSetting('banner_url', '/assets/banner.jpg'),
+        bannerLink: getSetting('banner_link', 'https://baothu24.site'),
         supplierStatus,
         supplierBalance,
         users: UserModel.listAll(),
