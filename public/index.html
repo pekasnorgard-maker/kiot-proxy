@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>N/A proxy — Hệ thống Mua & Quản lý Proxy Việt Nam & Quốc Tế</title>
+  <title>N/A proxy — Hệ thống Mua &amp; Quản lý Proxy Việt Nam &amp; Quốc Tế</title>
   <meta name="description" content="N/A proxy — Nền tảng mua bán và quản lý Proxy Dân cư Tĩnh, Proxy Xoay, Proxy Datacenter VN/US và Key Xoay tự động kết nối HomeProxy API." />
   <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -12,12 +12,33 @@
   <link rel="stylesheet" href="/styles.css" />
 </head>
 <body>
+  <!-- Hidden SVG Filter for Subtle Liquid Optical Refraction -->
+  <svg width="0" height="0" style="position:absolute;pointer-events:none" aria-hidden="true">
+    <defs>
+      <filter id="liquid-refract" x="-10%" y="-10%" width="120%" height="120%">
+        <feTurbulence type="fractalNoise" baseFrequency="0.014 0.018" numOctaves="2" seed="7" result="noise" />
+        <feGaussianBlur in="noise" stdDeviation="2" result="softNoise" />
+        <feDisplacementMap in="SourceGraphic" in2="softNoise" scale="6" xChannelSelector="R" yChannelSelector="G" />
+      </filter>
+    </defs>
+  </svg>
+
+  <!-- Vivid Animated Fluid Aurora Canvas -->
+  <div class="fluid-bg" aria-hidden="true">
+    <div class="fluid-grid"></div>
+    <div class="fluid-ribbon"></div>
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
+    <div class="orb orb-4"></div>
+    <div class="orb orb-5"></div>
+  </div>
+
   <div class="app-shell">
-    <!-- Mobile backdrop -->
     <div id="sidebarBackdrop" class="sidebar-backdrop"></div>
 
     <!-- Sidebar -->
-    <aside id="sidebar" class="sidebar">
+    <aside id="sidebar" class="sidebar glass-surface">
       <div class="sidebar-header">
         <a href="#store" class="brand" data-nav="store">
           <div class="brand-logo">
@@ -36,7 +57,7 @@
           </div>
           <div>
             <div class="brand-name">N/A proxy</div>
-            <div class="brand-sub">Proxy Store &amp; API</div>
+            <div class="brand-sub">Liquid Glass Store &amp; API</div>
           </div>
         </a>
         <button id="closeSidebarBtn" class="icon-btn mobile-only" aria-label="Đóng menu">
@@ -44,7 +65,6 @@
         </button>
       </div>
 
-      <!-- Wallet Card in Sidebar -->
       <div class="sidebar-wallet">
         <div class="wallet-label">
           <span>Số dư ví</span>
@@ -58,7 +78,6 @@
         </button>
       </div>
 
-      <!-- Navigation -->
       <nav class="sidebar-nav" aria-label="Điều hướng chính">
         <div class="nav-group-label">DỊCH VỤ</div>
         <button class="nav-item active" data-nav="store">
@@ -97,18 +116,18 @@
 
     <!-- Main Workspace -->
     <div class="main-wrap">
-      <header class="topbar">
+      <header class="topbar glass-surface">
         <div class="topbar-left">
           <button id="openSidebarBtn" class="icon-btn mobile-only" aria-label="Mở menu">
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12h18M3 6h18M3 18h18"/></svg>
           </button>
           <div>
             <h1 id="pageTitle" class="page-title">Mua Proxy</h1>
-            <p id="pageSubtitle" class="page-subtitle">IP sạch dân cư & datacenter kích hoạt tức thì qua HomeProxy API</p>
+            <p id="pageSubtitle" class="page-subtitle">IP sạch dân cư &amp; datacenter kích hoạt tức thì qua HomeProxy API</p>
           </div>
         </div>
         <div class="topbar-actions">
-          <button id="refreshAllBtn" class="btn btn-ghost btn-sm" title="Làm mới dữ liệu">
+          <button id="refreshAllBtn" class="btn btn-secondary btn-sm" title="Làm mới dữ liệu">
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><path d="M21 3v6h-6"/></svg>
             <span class="hide-sm">Làm mới</span>
           </button>
@@ -135,9 +154,8 @@
 
         <!-- VIEW 1: STOREFRONT -->
         <section id="view-store" class="view active">
-          <!-- KPI Strip -->
           <div class="stats-grid">
-            <div class="stat-card">
+            <div class="stat-card glass-surface glass-glare">
               <div class="stat-icon emerald">
                 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12V7H5a2 2 0 0 1 0-4h14v4"/><path d="M3 5v14a2 2 0 0 0 2 2h16v-5"/><path d="M18 12a2 2 0 0 0 0 4h4v-4Z"/></svg>
               </div>
@@ -146,7 +164,7 @@
                 <div id="statBalance" class="stat-value">0đ</div>
               </div>
             </div>
-            <div class="stat-card">
+            <div class="stat-card glass-surface glass-glare">
               <div class="stat-icon sky">
                 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><path d="M3 6h18"/></svg>
               </div>
@@ -155,7 +173,7 @@
                 <div id="statProducts" class="stat-value">0</div>
               </div>
             </div>
-            <div class="stat-card">
+            <div class="stat-card glass-surface glass-glare">
               <div class="stat-icon violet">
                 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="20" height="7" rx="2"/><rect x="2" y="14" width="20" height="7" rx="2"/></svg>
               </div>
@@ -164,7 +182,7 @@
                 <div id="statOwned" class="stat-value">0</div>
               </div>
             </div>
-            <div class="stat-card">
+            <div class="stat-card glass-surface glass-glare">
               <div class="stat-icon amber">
                 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z"/></svg>
               </div>
@@ -175,9 +193,8 @@
             </div>
           </div>
 
-          <!-- Filter & Search Bar -->
           <div class="toolbar">
-            <div id="categoryTabs" class="pill-tabs" role="tablist">
+            <div id="categoryTabs" class="pill-tabs glass-surface" role="tablist">
               <button class="pill-tab active" data-cat="all">Tất cả <span class="tab-count" data-count="all">0</span></button>
               <button class="pill-tab" data-cat="rotate">Proxy Xoay <span class="tab-count" data-count="rotate">0</span></button>
               <button class="pill-tab" data-cat="static-vn">Proxy Tĩnh Dân Cư <span class="tab-count" data-count="static-vn">0</span></button>
@@ -198,17 +215,14 @@
             </div>
           </div>
 
-          <!-- Product Grid -->
-          <div id="productGrid" class="product-grid">
-            <!-- Populated by JS -->
-          </div>
+          <div id="productGrid" class="product-grid"></div>
         </section>
 
         <!-- VIEW 2: OWNED PROXIES -->
         <section id="view-proxies" class="view">
-          <div class="panel">
+          <div class="panel glass-surface glass-glare">
             <div class="panel-header wrap">
-              <div class="pill-tabs" id="proxyTypeTabs">
+              <div class="pill-tabs glass-surface" id="proxyTypeTabs">
                 <button class="pill-tab active" data-proxy-type="all">Tất cả</button>
                 <button class="pill-tab" data-proxy-type="1">Proxy Tĩnh</button>
                 <button class="pill-tab" data-proxy-type="2">Proxy Xoay</button>
@@ -219,17 +233,14 @@
                   <input id="proxySearchInput" type="search" placeholder="Tìm IP, mã, username..." />
                 </div>
                 <div class="search-box compact">
-                  <input id="proxyOrderFilter" type="text" placeholder="Lọc theo Order ID..." />
+                  <input id="proxyOrderFilter" type="text" placeholder="Lọc Order ID..." />
                 </div>
                 <button id="applyProxyFilterBtn" class="btn btn-secondary btn-sm">Lọc</button>
               </div>
             </div>
 
-            <!-- Bulk action bar -->
             <div id="bulkBar" class="bulk-bar hidden">
-              <div class="bulk-info">
-                Đã chọn <strong id="selectedCount">0</strong> proxy
-              </div>
+              <div>Đã chọn <strong id="selectedCount">0</strong> proxy</div>
               <div class="bulk-actions">
                 <select id="copyFormatSelect" class="select-input sm">
                   <option value="colon">ip:port:user:pass</option>
@@ -256,9 +267,7 @@
                     <th class="text-right">Thao tác</th>
                   </tr>
                 </thead>
-                <tbody id="proxyTableBody">
-                  <!-- Populated by JS -->
-                </tbody>
+                <tbody id="proxyTableBody"></tbody>
               </table>
             </div>
 
@@ -276,7 +285,7 @@
         <!-- VIEW 3: KEY XOAY TOOL -->
         <section id="view-key-rotate" class="view">
           <div class="split-grid">
-            <div class="panel">
+            <div class="panel glass-surface glass-glare">
               <div class="panel-header">
                 <div>
                   <h2 class="panel-title">Công cụ Xoay IP bằng Key Xoay</h2>
@@ -309,28 +318,16 @@
                     <button id="krCopyBtn" class="btn btn-sm btn-secondary">Copy</button>
                   </div>
                   <div class="meta-grid">
-                    <div class="meta-item">
-                      <span>Nhà mạng</span>
-                      <strong id="krProvider">—</strong>
-                    </div>
-                    <div class="meta-item">
-                      <span>Vị trí</span>
-                      <strong id="krLocation">—</strong>
-                    </div>
-                    <div class="meta-item">
-                      <span>Lần xoay cuối</span>
-                      <strong id="krLastRotate">—</strong>
-                    </div>
-                    <div class="meta-item">
-                      <span>Chờ xoay tiếp</span>
-                      <strong id="krCountdown" class="mono">0s</strong>
-                    </div>
+                    <div class="meta-item"><span>Nhà mạng</span><strong id="krProvider">—</strong></div>
+                    <div class="meta-item"><span>Vị trí</span><strong id="krLocation">—</strong></div>
+                    <div class="meta-item"><span>Lần xoay cuối</span><strong id="krLastRotate">—</strong></div>
+                    <div class="meta-item"><span>Chờ xoay tiếp</span><strong id="krCountdown" class="mono">0s</strong></div>
                   </div>
                 </div>
               </div>
             </div>
 
-            <div class="panel">
+            <div class="panel glass-surface glass-glare">
               <div class="panel-header">
                 <div>
                   <h2 class="panel-title">Đoạn mã tích hợp nhanh</h2>
@@ -367,7 +364,7 @@
         <!-- VIEW 4: DEPOSIT -->
         <section id="view-deposit" class="view">
           <div class="split-grid">
-            <div class="panel">
+            <div class="panel glass-surface glass-glare">
               <div class="panel-header">
                 <div>
                   <h2 class="panel-title">Nạp tiền vào ví HomeProxy</h2>
@@ -376,16 +373,9 @@
               </div>
               <div class="panel-body">
                 <div class="wallet-summary-row">
-                  <div class="mini-stat">
-                    <span>Số dư hiện tại</span>
-                    <strong id="depositBalance">0đ</strong>
-                  </div>
-                  <div class="mini-stat">
-                    <span>Tổng đã nạp</span>
-                    <strong id="depositTotal">0đ</strong>
-                  </div>
+                  <div class="mini-stat"><span>Số dư hiện tại</span><strong id="depositBalance">0đ</strong></div>
+                  <div class="mini-stat"><span>Tổng đã nạp</span><strong id="depositTotal">0đ</strong></div>
                 </div>
-
                 <div class="form-group">
                   <label>Chọn nhanh mệnh giá</label>
                   <div class="amount-chips">
@@ -397,23 +387,19 @@
                     <button type="button" class="amount-chip" data-amount="2000000">2.000.000đ</button>
                   </div>
                 </div>
-
                 <div class="form-group">
                   <label for="depositAmountInput">Số tiền muốn nạp (VNĐ)</label>
                   <input id="depositAmountInput" type="number" class="input mono" min="10000" step="10000" value="100000" />
                   <small class="help-text">Số tiền nạp tối thiểu: 10.000đ. Hệ thống cộng tiền tự động sau khi chuyển khoản đúng nội dung.</small>
                 </div>
-
-                <button id="createDepositBtn" class="btn btn-primary btn-block">
-                  Tạo mã QR chuyển khoản
-                </button>
+                <button id="createDepositBtn" class="btn btn-primary btn-block">Tạo mã QR chuyển khoản</button>
               </div>
             </div>
 
-            <div class="panel">
+            <div class="panel glass-surface glass-glare">
               <div class="panel-header">
                 <div>
-                  <h2 class="panel-title">Thông tin chuyển khoản & QR</h2>
+                  <h2 class="panel-title">Thông tin chuyển khoản &amp; QR</h2>
                   <p class="panel-desc">Quét mã bằng ứng dụng ngân hàng để nạp tiền tự động.</p>
                 </div>
               </div>
@@ -431,34 +417,13 @@
                     <img id="depositQrImg" alt="Mã QR chuyển khoản" />
                   </div>
                   <div class="bank-details">
-                    <div class="kv-row">
-                      <span>Mã giao dịch</span>
-                      <div class="kv-val"><code id="depCode" class="mono"></code><button class="copy-mini" data-copy-el="depCode">Copy</button></div>
-                    </div>
-                    <div class="kv-row">
-                      <span>Ngân hàng</span>
-                      <div class="kv-val"><strong id="depBank"></strong></div>
-                    </div>
-                    <div class="kv-row">
-                      <span>Số tài khoản</span>
-                      <div class="kv-val"><code id="depAccount" class="mono"></code><button class="copy-mini" data-copy-el="depAccount">Copy</button></div>
-                    </div>
-                    <div class="kv-row">
-                      <span>Chủ tài khoản</span>
-                      <div class="kv-val"><strong id="depAccountName"></strong></div>
-                    </div>
-                    <div class="kv-row">
-                      <span>Số tiền</span>
-                      <div class="kv-val"><strong id="depAmount" class="text-emerald"></strong></div>
-                    </div>
-                    <div class="kv-row">
-                      <span>Nội dung CK</span>
-                      <div class="kv-val"><code id="depDesc" class="mono"></code><button class="copy-mini" data-copy-el="depDesc">Copy</button></div>
-                    </div>
-                    <div class="kv-row">
-                      <span>Trạng thái</span>
-                      <div class="kv-val"><span id="depStatus" class="badge badge-amber">PENDING</span></div>
-                    </div>
+                    <div class="kv-row"><span>Mã giao dịch</span><div class="kv-val"><code id="depCode" class="mono"></code><button class="copy-mini" data-copy-el="depCode">Copy</button></div></div>
+                    <div class="kv-row"><span>Ngân hàng</span><div class="kv-val"><strong id="depBank"></strong></div></div>
+                    <div class="kv-row"><span>Số tài khoản</span><div class="kv-val"><code id="depAccount" class="mono"></code><button class="copy-mini" data-copy-el="depAccount">Copy</button></div></div>
+                    <div class="kv-row"><span>Chủ tài khoản</span><div class="kv-val"><strong id="depAccountName"></strong></div></div>
+                    <div class="kv-row"><span>Số tiền</span><div class="kv-val"><strong id="depAmount" class="text-emerald"></strong></div></div>
+                    <div class="kv-row"><span>Nội dung CK</span><div class="kv-val"><code id="depDesc" class="mono"></code><button class="copy-mini" data-copy-el="depDesc">Copy</button></div></div>
+                    <div class="kv-row"><span>Trạng thái</span><div class="kv-val"><span id="depStatus" class="badge badge-amber">PENDING</span></div></div>
                   </div>
                   <button id="checkBalanceBtn" class="btn btn-secondary btn-block">Tôi đã chuyển khoản — Kiểm tra số dư</button>
                 </div>
@@ -470,7 +435,7 @@
         <!-- VIEW 5: API SETTINGS -->
         <section id="view-settings" class="view">
           <div class="split-grid">
-            <div class="panel">
+            <div class="panel glass-surface glass-glare">
               <div class="panel-header">
                 <div>
                   <h2 class="panel-title">Cấu hình kết nối HomeProxy API</h2>
@@ -479,28 +444,12 @@
               </div>
               <div class="panel-body">
                 <div class="status-box" id="apiHealthBox">
-                  <div class="kv-row">
-                    <span>Trạng thái</span>
-                    <strong id="cfgStatus">Đang kiểm tra...</strong>
-                  </div>
-                  <div class="kv-row">
-                    <span>Nguồn xác thực</span>
-                    <code id="cfgSource" class="mono">—</code>
-                  </div>
-                  <div class="kv-row">
-                    <span>Token đang dùng</span>
-                    <code id="cfgMaskedToken" class="mono">—</code>
-                  </div>
-                  <div class="kv-row">
-                    <span>Merchant ID</span>
-                    <code id="cfgMerchantDisplay" class="mono">—</code>
-                  </div>
-                  <div class="kv-row">
-                    <span>API Endpoint</span>
-                    <code id="cfgApiBase" class="mono">—</code>
-                  </div>
+                  <div class="kv-row"><span>Trạng thái</span><strong id="cfgStatus">Đang kiểm tra...</strong></div>
+                  <div class="kv-row"><span>Nguồn xác thực</span><code id="cfgSource" class="mono">—</code></div>
+                  <div class="kv-row"><span>Token đang dùng</span><code id="cfgMaskedToken" class="mono">—</code></div>
+                  <div class="kv-row"><span>Merchant ID</span><code id="cfgMerchantDisplay" class="mono">—</code></div>
+                  <div class="kv-row"><span>API Endpoint</span><code id="cfgApiBase" class="mono">—</code></div>
                 </div>
-
                 <form id="settingsForm" class="stack-form">
                   <div class="form-group">
                     <label for="inputApiToken">Ghi đè API Bearer Token (lưu cục bộ trên trình duyệt)</label>
@@ -511,14 +460,14 @@
                     <input id="inputMerchantId" type="text" class="input mono" placeholder="56cf5b7e-37ec-4589-8f5b-51ff94694126" autocomplete="off" />
                   </div>
                   <div class="btn-row">
-                    <button type="submit" class="btn btn-primary">Lưu & Kiểm tra kết nối</button>
+                    <button type="submit" class="btn btn-primary">Lưu &amp; Kiểm tra kết nối</button>
                     <button type="button" id="clearLocalCredsBtn" class="btn btn-ghost">Dùng lại cấu hình Server (.env)</button>
                   </div>
                 </form>
               </div>
             </div>
 
-            <div class="panel">
+            <div class="panel glass-surface glass-glare">
               <div class="panel-header">
                 <div>
                   <h2 class="panel-title">Thông tin tài khoản HomeProxy</h2>
@@ -545,19 +494,18 @@
 
   <!-- MODAL: BUY PROXY -->
   <div id="orderModal" class="modal-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="orderModalTitle">
-    <div class="modal-card">
+    <div class="modal-card glass-surface">
       <div class="modal-header">
         <div>
           <span id="orderModalBadge" class="provider-badge">VIETTEL</span>
           <h2 id="orderModalTitle" class="modal-title">Mua Proxy</h2>
         </div>
-        <button class="icon-btn modal-close" data-close="orderModal" aria-label="Đóng">
+        <button class="icon-btn" data-close="orderModal" aria-label="Đóng">
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6 6 18M6 6l12 12"/></svg>
         </button>
       </div>
-
       <form id="orderForm" class="modal-body">
-        <div id="orderFormFields">
+        <div id="orderFormFields" class="stack-form">
           <div class="form-row-2">
             <div class="form-group">
               <label for="ordQty">Số lượng</label>
@@ -567,7 +515,6 @@
                 <button type="button" class="qty-btn" id="qtyPlus">+</button>
               </div>
             </div>
-
             <div class="form-group" id="ordDaysGroup">
               <label for="ordDays">Số ngày sử dụng</label>
               <input id="ordDays" type="number" min="1" max="365" value="7" class="input mono" required />
@@ -589,7 +536,6 @@
                 <option value="SOCKS">SOCKS5</option>
               </select>
             </div>
-
             <div class="form-group" id="ordLocationGroup">
               <label for="ordLocation">Khu vực / Tỉnh thành</label>
               <select id="ordLocation" class="select-input full">
@@ -629,24 +575,11 @@
             </div>
           </div>
 
-          <!-- Order Summary -->
           <div class="order-summary">
-            <div class="summary-row">
-              <span>Đơn giá</span>
-              <span id="sumUnitPrice" class="mono">0đ</span>
-            </div>
-            <div class="summary-row">
-              <span>Chi tiết</span>
-              <span id="sumDetail">1 proxy × 7 ngày</span>
-            </div>
-            <div class="summary-row total">
-              <span>Tổng thanh toán</span>
-              <strong id="sumTotalPrice">0đ</strong>
-            </div>
-            <div class="summary-row wallet-note">
-              <span>Số dư ví hiện tại</span>
-              <span id="sumWalletBalance" class="mono">0đ</span>
-            </div>
+            <div class="summary-row"><span>Đơn giá</span><span id="sumUnitPrice" class="mono">0đ</span></div>
+            <div class="summary-row"><span>Chi tiết</span><span id="sumDetail">1 proxy × 7 ngày</span></div>
+            <div class="summary-row total"><span>Tổng thanh toán</span><strong id="sumTotalPrice">0đ</strong></div>
+            <div class="summary-row wallet-note"><span>Số dư ví hiện tại</span><span id="sumWalletBalance" class="mono">0đ</span></div>
           </div>
 
           <div id="insufficientAlert" class="inline-warn hidden">
@@ -656,11 +589,10 @@
 
           <div class="modal-footer">
             <button type="button" class="btn btn-ghost" data-close="orderModal">Hủy</button>
-            <button type="submit" id="confirmOrderBtn" class="btn btn-primary">Thanh toán & Tạo Proxy</button>
+            <button type="submit" id="confirmOrderBtn" class="btn btn-primary">Thanh toán &amp; Tạo Proxy</button>
           </div>
         </div>
 
-        <!-- Order Success View -->
         <div id="orderSuccessView" class="order-success hidden">
           <div class="success-icon">✓</div>
           <h3>Đặt mua Proxy thành công!</h3>
@@ -679,15 +611,15 @@
     </div>
   </div>
 
-  <!-- MODAL: CHANGE PROXY INFO -->
+  <!-- MODAL: CHANGE INFO -->
   <div id="changeInfoModal" class="modal-overlay hidden" role="dialog" aria-modal="true">
-    <div class="modal-card sm">
+    <div class="modal-card sm glass-surface">
       <div class="modal-header">
         <div>
           <h2 class="modal-title">Đổi thông tin Proxy</h2>
           <p class="panel-desc">Áp dụng cho <strong id="ciCount">1</strong> proxy đã chọn</p>
         </div>
-        <button class="icon-btn modal-close" data-close="changeInfoModal" aria-label="Đóng">
+        <button class="icon-btn" data-close="changeInfoModal" aria-label="Đóng">
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6 6 18M6 6l12 12"/></svg>
         </button>
       </div>
@@ -719,15 +651,15 @@
     </div>
   </div>
 
-  <!-- MODAL: RENEW PROXIES -->
+  <!-- MODAL: RENEW -->
   <div id="renewModal" class="modal-overlay hidden" role="dialog" aria-modal="true">
-    <div class="modal-card sm">
+    <div class="modal-card sm glass-surface">
       <div class="modal-header">
         <div>
           <h2 class="modal-title">Gia hạn Proxy</h2>
           <p class="panel-desc">Gia hạn cho <strong id="rnCount">1</strong> proxy đã chọn</p>
         </div>
-        <button class="icon-btn modal-close" data-close="renewModal" aria-label="Đóng">
+        <button class="icon-btn" data-close="renewModal" aria-label="Đóng">
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6 6 18M6 6l12 12"/></svg>
         </button>
       </div>
@@ -757,7 +689,6 @@
     </div>
   </div>
 
-  <!-- Toast Container -->
   <div id="toastContainer" class="toast-container" aria-live="polite"></div>
 
   <script src="/app.js" defer></script>

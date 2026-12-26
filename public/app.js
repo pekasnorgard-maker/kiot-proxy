@@ -146,9 +146,28 @@
 
   function getProviderBadgeClass(p) {
     const prov = (p.provider || '').toLowerCase();
-    if (classifyProduct(p) === 'combo') return 'combo';
-    if (['viettel', 'fpt', 'vnpt', 'mobifone', 'us', 'cmc'].includes(prov)) return prov;
+    const cls = classifyProduct(p);
+    if (cls === 'rotate') return 'violet';
+    if (cls === 'combo') return 'amber';
+    if (prov === 'viettel') return 'coral';
+    if (prov === 'fpt') return 'amber';
+    if (prov === 'mobifone' || prov === 'us') return 'emerald';
+    if (prov === 'cmc') return 'violet';
     return '';
+  }
+
+  function bindGlassGlare() {
+    $$('.glass-glare').forEach((el) => {
+      if (el.dataset.glareBound) return;
+      el.dataset.glareBound = '1';
+      el.addEventListener('pointermove', (e) => {
+        const rect = el.getBoundingClientRect();
+        const x = ((e.clientX - rect.left) / rect.width) * 100;
+        const y = ((e.clientY - rect.top) / rect.height) * 100;
+        el.style.setProperty('--mx', `${x.toFixed(1)}%`);
+        el.style.setProperty('--my', `${y.toFixed(1)}%`);
+      });
+    });
   }
 
   function getDisplayTitle(p) {
@@ -202,7 +221,8 @@
       const connected = Boolean(h.connected);
       $('#sidebarStatusDot').className = `status-dot ${connected ? 'online' : 'offline'}`;
       $('#statApiStatus').textContent = connected ? 'Đã kết nối' : 'Chưa kết nối';
-      $('#statApiStatus').style.color = connected ? 'var(--primary)' : 'var(--danger)';
+      $('#statApiStatus').className = `stat-value text-sm ${connected ? 'text-emerald' : ''}`;
+      $('#statApiStatus').style.color = connected ? '' : 'var(--danger)';
 
       $('#cfgStatus').textContent = connected ? 'Đang hoạt động' : 'Chưa cấu hình token';
       $('#cfgSource').textContent =
@@ -323,11 +343,9 @@
 
     if (list.length === 0) {
       $('#productGrid').innerHTML = `
-        <div class="panel" style="grid-column: 1 / -1">
-          <div class="empty-state">
-            <h3>Không tìm thấy gói Proxy phù hợp</h3>
-            <p>Thử chọn danh mục khác hoặc xóa bộ lọc tìm kiếm.</p>
-          </div>
+        <div class="empty-state glass-surface" style="grid-column: 1 / -1; border-radius: 24px">
+          <h3>Không tìm thấy gói Proxy phù hợp</h3>
+          <p>Thử chọn danh mục khác hoặc xóa bộ lọc tìm kiếm.</p>
         </div>`;
       return;
     }
@@ -337,56 +355,53 @@
         const billing = getProductBilling(p);
         const cls = classifyProduct(p);
         const badgeCls = getProviderBadgeClass(p);
-        const badgeText = cls === 'combo' ? 'COMBO' : p.provider || 'HOMEPROXY';
+        const badgeText = cls === 'combo' ? 'COMBO' : cls === 'rotate' ? 'XOAY IP' : p.provider || 'HOMEPROXY';
         const price = Number(p.price) || 0;
         const orig = Number(p.originPrice) || 0;
         const discountPct = orig > price ? Math.round(((orig - price) / orig) * 100) : 0;
 
-        const features =
+        const tags =
           cls === 'rotate'
-            ? ['Hỗ trợ HTTP & SOCKS5', 'Tự xoay theo phút hoặc API tức thì', 'Chọn khu vực HCM / HNI / BDG']
+            ? ['HTTP / SOCKS5', 'Auto Rotate', 'API v3']
             : cls === 'combo'
-              ? ['Tiết kiệm chi phí số lượng lớn', 'Hỗ trợ HTTP & SOCKS5', 'Kích hoạt tự động ngay sau khi mua']
+              ? ['Giá sỉ', 'HTTP / SOCKS5', 'Kích hoạt ngay']
               : cls === 'datacenter'
-                ? ['Băng thông không giới hạn', 'Uptime 99.9% tốc độ cao', 'Hỗ trợ HTTP & SOCKS5']
-                : ['IP dân cư Việt Nam sạch 100%', 'Hỗ trợ HTTP & SOCKS5', 'Đổi mật khẩu & gia hạn linh hoạt'];
+                ? ['Băng thông KGH', '99.9% Uptime', 'HTTP / SOCKS5']
+                : ['IP sạch VN', 'HTTP / SOCKS5', 'Gia hạn dễ'];
 
         const isRotate = cls === 'rotate';
-        const rightBadge = discountPct > 0
-          ? `<span class="discount-badge">-${discountPct}%</span>`
-          : isRotate
-            ? `<span class="featured-tag">Nổi bật</span>`
-            : `<span class="badge badge-neutral">${escapeHtml(p.category?.categorytype?.name || 'Proxy')}</span>`;
 
         return `
-          <article class="product-card${isRotate ? ' featured-rotate' : ''}">
-            <div class="product-top">
-              <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap">
-                <span class="provider-badge ${badgeCls}">${escapeHtml(badgeText)}</span>
-                ${isRotate && discountPct > 0 ? '<span class="featured-tag">Nổi bật</span>' : ''}
+          <article class="product-card glass-surface glass-glare${isRotate ? ' featured-rotate' : ''}">
+            <div class="pc-top">
+              <div class="pc-top-left">
+                <span class="pc-isp ${badgeCls}">${escapeHtml(badgeText)}</span>
+                ${isRotate ? '<span class="featured-tag">Nổi bật</span>' : ''}
               </div>
-              ${rightBadge}
+              ${discountPct > 0 ? `<span class="pc-discount">-${discountPct}%</span>` : `<span class="badge badge-neutral">${escapeHtml(p.category?.categorytype?.name || 'Proxy')}</span>`}
             </div>
-            <div>
-              <h3 class="product-title">${escapeHtml(getDisplayTitle(p))}</h3>
-              <p class="product-desc">${escapeHtml(getCleanDescription(p))}</p>
+            <h3 class="pc-title">${escapeHtml(getDisplayTitle(p))}</h3>
+            <p class="pc-desc">${escapeHtml(getCleanDescription(p))}</p>
+            <div class="pc-tags">
+              ${tags.map((t) => `<span class="pc-tag">${escapeHtml(t)}</span>`).join('')}
             </div>
-            <div class="product-price-box">
-              <span class="price-main">${formatVND(price)}</span>
-              <span class="price-unit">/ ${escapeHtml(billing.label)}</span>
-              ${orig > price ? `<span class="price-origin">${formatVND(orig)}</span>` : ''}
-            </div>
-            <ul class="product-features">
-              ${features.map((f) => `<li>${escapeHtml(f)}</li>`).join('')}
-            </ul>
-            <div class="product-footer">
-              <button class="btn btn-primary btn-block buy-product-btn" data-product-id="${escapeHtml(p.id)}">
+            <div class="pc-bottom">
+              <div class="pc-price">
+                <div class="pc-price-row">
+                  <span class="pc-price-now">${formatVND(price)}</span>
+                  ${orig > price ? `<span class="pc-price-orig">${formatVND(orig)}</span>` : ''}
+                </div>
+                <span class="pc-price-unit">/ proxy / ${escapeHtml(billing.label)}</span>
+              </div>
+              <button class="btn btn-primary btn-sm buy-product-btn" data-product-id="${escapeHtml(p.id)}">
                 Mua ngay
               </button>
             </div>
           </article>`;
       })
       .join('');
+
+    bindGlassGlare();
   }
 
   // Order Modal Logic
@@ -607,23 +622,23 @@
           <tr>
             <td class="col-check"><input type="checkbox" class="proxy-check" data-id="${escapeHtml(item.id)}" ${checked} /></td>
             <td>
-              <div class="proxy-cell-main mono">${escapeHtml(item.code || `#${item.id}`)}</div>
-              <div class="proxy-cell-sub">${escapeHtml(item.protocol || 'HTTP')}${rotating ? ` · Xoay ${px.rotateInterval ?? 0}p` : ' · Tĩnh'}</div>
+              <div class="mono" style="font-weight:700">${escapeHtml(item.code || `#${item.id}`)}</div>
+              <div class="tbl-sub"><span class="badge badge-sky">${escapeHtml(item.protocol || 'HTTP')}</span> ${rotating ? `Xoay ${px.rotateInterval ?? 0}p` : 'Tĩnh'}</div>
             </td>
             <td>
-              <div class="proxy-cell-main mono">${escapeHtml(ipPort)}</div>
-              <div class="proxy-cell-sub">${escapeHtml(addr.domain || '')}</div>
+              <div class="mono" style="font-weight:600">${escapeHtml(ipPort)}</div>
+              <div class="tbl-sub">${escapeHtml(addr.domain || '')}</div>
             </td>
             <td>
-              <div class="proxy-cell-main mono">${escapeHtml(userPass)}</div>
+              <code class="mono">${escapeHtml(userPass)}</code>
             </td>
             <td>
-              <div class="proxy-cell-main">${escapeHtml(addr.provider || '—')}</div>
-              <div class="proxy-cell-sub">${escapeHtml(addr.location || 'VN')}</div>
+              <div style="font-weight:700">${escapeHtml(addr.provider || '—')}</div>
+              <div class="tbl-sub">${escapeHtml(addr.location || 'VN')}</div>
             </td>
             <td>
               <span class="badge ${badgeCls}">${escapeHtml(statusName)}</span>
-              <div class="proxy-cell-sub">HSD: ${escapeHtml(formatExpiry(item.expiredAt))}</div>
+              <div class="tbl-sub">HSD: ${escapeHtml(formatExpiry(item.expiredAt))}</div>
             </td>
             <td>
               <div class="row-actions">
@@ -876,6 +891,7 @@
     $('#themeToggleBtn').addEventListener('click', () => {
       const next = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
       applyTheme(next);
+      showToast(next === 'dark' ? 'Đã bật Obsidian Aurora Glass (Tối)' : 'Đã bật Ocean Liquid Glass (Sáng)', 'success');
     });
 
     $('#refreshAllBtn').addEventListener('click', async () => {
@@ -1118,6 +1134,7 @@
     if (savedMerchant) $('#inputMerchantId').value = savedMerchant;
 
     updateCodeSnippets();
+    bindGlassGlare();
     bindEvents();
     refreshAll();
   });
