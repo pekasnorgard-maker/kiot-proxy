@@ -1,6 +1,6 @@
-# Kiot Proxy — Web Mua & Quản Lý Proxy (HomeProxy API)
+# N/A proxy — Web Mua & Quản Lý Proxy (HomeProxy API)
 
-Website mua bán và quản lý Proxy hoàn chỉnh tích hợp trực tiếp **HomeProxy API** (`https://api.homeproxy.vn/api/v1` & `https://api-proxy.homeproxy.vn/v3`), không cần cài đặt thêm thư viện ngoài (zero-dependency), chạy được ngay bằng **Node.js**, **Python 3**, **Docker** hoặc deploy 1-click lên **Vercel**.
+Website mua bán và quản lý Proxy **N/A proxy** tích hợp trực tiếp **HomeProxy API** (`https://api.homeproxy.vn/api/v1` & `https://api-proxy.homeproxy.vn/v3`), không cần cài đặt thêm thư viện ngoài (zero-dependency), chạy được ngay bằng **Node.js**, **Python 3**, **Docker** hoặc deploy 1-click lên **Vercel**.
 
 ## Tính năng chính
 
@@ -31,7 +31,7 @@ kiot-proxy/
 ├── api/index.js        # Serverless API router cho Vercel
 ├── lib/homeproxy.js    # Module kết nối HomeProxy API (Node.js)
 ├── public/
-│   ├── index.html      # Giao diện SPA Kiot Proxy
+│   ├── index.html      # Giao diện SPA N/A proxy
 │   ├── styles.css      # Giao diện Light/Dark Responsive
 │   ├── app.js          # Logic cửa hàng, quản lý proxy, xoay IP, nạp tiền
 │   └── favicon.svg

@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Kiot Proxy — Zero-dependency Python 3 server (mirrors server.js & api/index.js).
+N/A proxy — Zero-dependency Python 3 server (mirrors server.js & api/index.js).
 Serves ./public static storefront and proxies /api/* to HomeProxy API.
 """
 import json
@@ -72,7 +72,7 @@ def resolve_credentials(headers):
 def upstream_request(url: str, method: str = "GET", token: str = "", merchant_id: str = "", body=None):
     req_headers = {
         "Accept": "application/json",
-        "User-Agent": "KiotProxy/1.0",
+        "User-Agent": "NAProxy/1.0",
     }
     if token:
         req_headers["Authorization"] = token if token.startswith("Bearer ") else f"Bearer {token}"
@@ -104,9 +104,9 @@ def upstream_request(url: str, method: str = "GET", token: str = "", merchant_id
         return 502, {"message": "Không thể kết nối tới HomeProxy API.", "detail": str(e)}
 
 
-class KiotProxyHandler(BaseHTTPRequestHandler):
+class NAProxyHandler(BaseHTTPRequestHandler):
     def log_message(self, format, *args):
-        print(f"[KiotProxy] {self.address_string()} - {format % args}")
+        print(f"[N/A proxy] {self.address_string()} - {format % args}")
 
     def send_json(self, status: int, payload):
         encoded = json.dumps(payload, ensure_ascii=False).encode("utf-8")
@@ -370,8 +370,8 @@ class KiotProxyHandler(BaseHTTPRequestHandler):
 
 if __name__ == "__main__":
     port = int(os.environ.get("PORT", "3000"))
-    server = ThreadingHTTPServer(("0.0.0.0", port), KiotProxyHandler)
-    print(f"Kiot Proxy (Python) running at http://localhost:{port}")
+    server = ThreadingHTTPServer(("0.0.0.0", port), NAProxyHandler)
+    print(f"N/A proxy (Python) running at http://localhost:{port}")
     try:
         server.serve_forever()
     except KeyboardInterrupt:

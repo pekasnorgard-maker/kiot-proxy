@@ -1,8 +1,8 @@
 (() => {
-  const LS_TOKEN = 'kiotproxy_api_token';
-  const LS_MERCHANT = 'kiotproxy_merchant_id';
-  const LS_THEME = 'kiotproxy_theme';
-  const LS_LAST_KEY = 'kiotproxy_last_rotate_key';
+  const LS_TOKEN = 'naproxy_api_token';
+  const LS_MERCHANT = 'naproxy_merchant_id';
+  const LS_THEME = 'naproxy_theme';
+  const LS_LAST_KEY = 'naproxy_last_rotate_key';
 
   const state = {
     view: 'store',
@@ -389,7 +389,7 @@
 
   function generateCredentials() {
     const isRotate = state.activeProduct && classifyProduct(state.activeProduct) === 'rotate';
-    $('#ordUser').value = isRotate ? '' : `kp${randomAlphaNum(6)}`;
+    $('#ordUser').value = isRotate ? '' : `na${randomAlphaNum(6)}`;
     $('#ordPass').value = `p${randomAlphaNum(9)}`;
   }
 
@@ -1025,7 +1025,7 @@
       const blob = new Blob([lines.join('\n')], { type: 'text/plain;charset=utf-8' });
       const a = document.createElement('a');
       a.href = URL.createObjectURL(blob);
-      a.download = `kiot-proxy-${Date.now()}.txt`;
+      a.download = `na-proxy-${Date.now()}.txt`;
       a.click();
       URL.revokeObjectURL(a.href);
       showToast(`Đã xuất ${lines.length} proxy ra file .txt`, 'success');

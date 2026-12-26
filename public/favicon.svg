@@ -1,8 +1,13 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
   <rect width="64" height="64" rx="16" fill="#0F172A"/>
-  <rect x="4" y="4" width="56" height="56" rx="13" stroke="#10B981" stroke-opacity="0.35" stroke-width="2"/>
-  <path d="M20 42V22M20 32L32 22M26 27L35 42" stroke="#10B981" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
-  <circle cx="44" cy="24" r="5" fill="#38BDF8"/>
-  <circle cx="44" cy="40" r="5" fill="#10B981"/>
-  <path d="M44 29V35" stroke="#94A3B8" stroke-width="2.5" stroke-linecap="round"/>
+  <rect x="3" y="3" width="58" height="58" rx="13" stroke="url(#naGrad)" stroke-width="2.5"/>
+  <path d="M13 42V22L24 42V22" stroke="#FFFFFF" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M35 20L29 44" stroke="#10B981" stroke-width="3.6" stroke-linecap="round"/>
+  <path d="M39 42L45.5 22L52 42M41.3 35.5H49.7" stroke="#38BDF8" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <defs>
+    <linearGradient id="naGrad" x1="0" y1="0" x2="64" y2="64" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#10B981"/>
+      <stop offset="1" stop-color="#38BDF8"/>
+    </linearGradient>
+  </defs>
 </svg>
